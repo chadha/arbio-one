@@ -48,6 +48,14 @@ async function startServer() {
       },
     })
   );
+  app.get('/api/health', (_req, res) => {
+    res.json({
+      status: 'ok',
+      service: 'arbio-one',
+      mode: process.env.NODE_ENV === 'production' || Boolean(process.env.K_SERVICE) ? 'production' : 'development',
+      timestamp: new Date().toISOString(),
+    });
+  });
   app.use('/api/whatsapp', whatsappRouter);
   app.use('/api/v1', v1Router);
   const diagramsDir = path.resolve(process.cwd(), 'docs', 'diagrams');
@@ -1403,6 +1411,13 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else if (fs.existsSync(distDir)) {
+    app.use((req, res, next) => {
+      if (req.path === '/server.js' || req.path === '/server.js.map') {
+        res.status(404).end();
+        return;
+      }
+      next();
+    });
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
@@ -1418,7 +1433,10 @@ async function startServer() {
   }));
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`Arbio Intelligence server + WebSocket hub running on http://localhost:${PORT}`);
+    console.log(`Arbio Intelligence server + WebSocket hub running on http://0.0.0.0:${PORT}`);
+    if (!process.env.GEMINI_API_KEY) {
+      console.warn('[Arbio One] GEMINI_API_KEY is not set; running in deterministic demo mode.');
+    }
   });
 }
 

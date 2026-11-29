@@ -12,7 +12,17 @@ class ConflictRealtimeHub {
 
   public attach(server: http.Server, getInitPayload: () => ConflictRealtimeEvent): void {
     if (this.wss) return;
-    this.wss = new WebSocketServer({ server, path: '/ws/conflicts' });
+    this.wss = new WebSocketServer({ noServer: true });
+
+    server.on('upgrade', (request, socket, head) => {
+      const pathname = (request.url ?? '').split('?')[0];
+      if (pathname !== '/ws' && pathname !== '/ws/conflicts') {
+        return;
+      }
+      this.wss?.handleUpgrade(request, socket, head, (ws) => {
+        this.wss?.emit('connection', ws, request);
+      });
+    });
 
     this.wss.on('connection', (socket) => {
       this.clients.add(socket);
