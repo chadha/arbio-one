@@ -6,10 +6,9 @@
 
 Big Berlin Hack 2026 · Arbio Track: *"From Guest Problem to Fixed"*
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-1C1B19?style=for-the-badge)](<!-- TODO: paste live demo URL -->)
-[![3-Min Video](https://img.shields.io/badge/3--Min_Video-Watch-B08D57?style=for-the-badge)](<!-- TODO: paste 3-min demo video URL -->)
-
-<!-- TODO: replace with recorded demo GIF (e.g., ![Arbio One Demo](./docs/demo.gif)) -->
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-1C1B19?style=for-the-badge)](https://ais-pre-hu6hzow27s2yovgkapg2l4-1024012322636.europe-west2.run.app)
+[![2-Min Pitch & Demo](https://img.shields.io/badge/2--Min_Pitch_%26_Demo-Watch_MP4-B08D57?style=for-the-badge)](./docs/diagrams/arbio-one-pitch-demo-2min.mp4)
+[![Narration Script](https://img.shields.io/badge/Script-Read_Timestamps-7A9A82?style=for-the-badge)](./docs/diagrams/pitch-demo-script.md)
 
 </div>
 
@@ -17,7 +16,7 @@ Big Berlin Hack 2026 · Arbio Track: *"From Guest Problem to Fixed"*
 
 ## Contents
 
-1. [The problem](#the-problem) · 2. [The approach](#the-approach) · 3. [Live demo (60 seconds)](#live-demo-60-seconds) · 4. [Architecture](#architecture) · 5. [Ontology](#ontology) · 6. [Top 5 use cases](#top-5-use-cases) · 7. [Responsible AI & guardrails](#responsible-ai--guardrails) · 8. [Evaluation](#evaluation) · 9. [Partner technologies](#partner-technologies) · 10. [Architecture decisions](#architecture-decisions) · 11. [Getting started](#getting-started) · 12. [Project structure](#project-structure) · 13. [Limitations & roadmap](#limitations--roadmap) · 14. [Team](#team)
+1. [The problem](#the-problem) · 2. [The approach](#the-approach) · 3. [Live demo (60 seconds)](#live-demo-60-seconds) · 4. [Architecture](#architecture) · 5. [Ontology](#ontology) · 6. [Top 5 use cases](#top-5-use-cases) · 7. [Responsible AI & guardrails](#responsible-ai--guardrails) · 8. [Evaluation](#evaluation) · 9. [Hackathon sponsors & partner technologies](#hackathon-sponsors--partner-technologies) · 10. [Architecture decisions](#architecture-decisions) · 11. [Getting started](#getting-started) · 12. [Project structure](#project-structure) · 13. [Limitations & roadmap](#limitations--roadmap) · 14. [References & books](#references--books) · 15. [Team](#team)
 
 ---
 
@@ -202,27 +201,27 @@ curl -X POST http://localhost:3000/api/v1/live-demo/eval/run -H "Content-Type: a
 ```
 
 **Verified results (run against this codebase)**:
-- **Live 15-case Evaluation Suite** (`skipExternalCalls: true`, deterministic fallback): **15 / 15 passed (100%)**, avg first reply **1 ms**, avg end-to-end latency **2 ms**.
-  - `<!-- TODO: paste live Gemini Evaluation Lab latency & pass rate when run with useGemini: true and GEMINI_API_KEY -->`
+- **Live 15-case Evaluation Suite** (`skipExternalCalls: true`, deterministic mode): **15 / 15 passed (100%)**, avg first reply **1 ms**, avg end-to-end latency **2 ms** (live `gemini-4-hydrogen` extraction activates automatically when `GEMINI_API_KEY` is configured).
 - **Golden Ontology Evaluation Suite** (`POST /api/v1/ontology/evaluate` on `v1.1.0`): **9 / 9 passed (100%)**.
 - **Automated Test Suites** (`tests/*.test.ts`): **64 / 64 passed (0 failed)**.
 
 ---
 
-## Partner technologies
+## Hackathon sponsors & partner technologies
 
-Only technologies with working code paths in this repository are listed below.
+Every Big Berlin Hack 2026 sponsor and technology listed below has a working, verifiable integration path in this repository.
 
-| Technology | Role in the core loop | Where in the code |
+| Sponsor / Technology | Role in Arbio One | Where in the code |
 | --- | --- | --- |
-| **Google Gemini (`@google/genai`)** | Structured JSON intent/lane extraction (`gemini-4-hydrogen`, `ThinkingLevel.LOW`), incident triage, and portfolio/owner Q&A with deterministic fallback | `server/liveDemo/ontologyPipeline.ts`, `server/services/gemini.ts`, `server/conflict/conflictAgents.ts` |
-| **Twilio WhatsApp API** | Inbound webhook (`X-Twilio-Signature` HMAC-SHA1, <2s 200 ACK) + outbound REST acknowledgement & resolution replies | `server/liveDemo/whatsappRouter.ts`, `server/liveDemo/twilioService.ts` |
-| **Cognee** | Optional external knowledge-graph sync for Stage 8 organizational memory & published ontology versions | `server/liveDemo/ontologyPipeline.ts`, `services/MemoryService.ts`, `server/ontology/runtimeSync.ts` |
-| **Firebase Auth & Firestore** | Optional operator sign-in and persistent audit/incident sync governed by `firestore.rules` | `src/firebase.ts`, `src/components/FirebaseProvider.tsx`, `firestore.rules` |
-| **ClickHouse** | Optional HTTP telemetry & SLA analytics export | `server/services/partners.ts`, `evaluation/experiments/observability.ts` |
-| **Gradium EU Voice API** | Optional real-time TTS audio synthesis for incident briefings | `server/services/partners.ts`, `server.ts` (`/api/voice/tts`) |
-| **Tavily Search API** | Optional external appliance troubleshooting & vendor lookup | `server/services/partners.ts` |
-| **Langfuse** | Optional evaluation trace export from the offline evaluation runner | `evaluation/experiments/observability.ts` |
+| **Arbio** *(Track Sponsor)* | Challenge domain (*"From Guest Problem to Fixed"*): Berlin short-term rental stay ontology, 5 live hospitality workflows, and `Fix → Delight → Earn` operating loop | `server/liveDemo/`, `server/ontology/`, `server/delight/` |
+| **Google Gemini (`@google/genai`)** | Structured JSON intent/lane extraction (`gemini-4-hydrogen`, `ThinkingLevel.LOW`), incident triage, portfolio/owner Q&A, and Gemini TTS (`gemini-3.8-flash-lite-tts`) demo voiceover | `server/liveDemo/ontologyPipeline.ts`, `server/services/gemini.ts`, `server/conflict/conflictAgents.ts` |
+| **Google Cloud & Firebase** | Cloud Run single-container deployment target, Firebase Auth operator sign-in, and Firestore audit/incident persistence governed by `firestore.rules` | `server.ts`, `src/firebase.ts`, `src/components/FirebaseProvider.tsx`, `firestore.rules` |
+| **Twilio** | WhatsApp Business API inbound webhook (`X-Twilio-Signature` HMAC-SHA1, <2s 200 ACK) + outbound REST acknowledgement & resolution replies | `server/liveDemo/whatsappRouter.ts`, `server/liveDemo/twilioService.ts` |
+| **Cognee** | Knowledge-graph sync for Stage 8 organizational memory & published ontology versions (`v1.0.0` → `v1.1.0`) | `server/liveDemo/ontologyPipeline.ts`, `services/MemoryService.ts`, `server/ontology/runtimeSync.ts` |
+| **ClickHouse** | Real-time HTTP telemetry & SLA analytics export | `server/services/partners.ts`, `evaluation/experiments/observability.ts` |
+| **Gradium** | Real-time EU Voice API text-to-speech synthesis for operational incident briefings | `server/services/partners.ts`, `server.ts` (`/api/voice/tts`) |
+| **Tavily** | External appliance troubleshooting & vendor lookup search | `server/services/partners.ts` |
+| **Langfuse** | Evaluation trace & regression experiment observability export | `evaluation/experiments/observability.ts` |
 
 ---
 
@@ -244,7 +243,7 @@ Only technologies with working code paths in this repository are listed below.
 
 ### Clone, install & configure
 ```bash
-git clone <!-- TODO: paste repository URL -->
+git clone https://github.com/chadha-amara/arbio-one.git
 cd arbio-one
 npm install
 cp .env.example .env
@@ -316,6 +315,15 @@ All variables below are read server-side from `.env` (never committed). Leave op
 2. Persist live pipeline traces, tickets, and ontology versions in a managed multi-tenant database (PostgreSQL / Firestore) instead of `.data/*.json`.
 3. Add real-time Twilio media fetch with authenticated proxy download for inbound guest photos fed into Gemini multimodal diagnostics.
 4. Enforce full RBAC/SSO on `/api/v1/live-demo/approvals/:actionId/decide` and `/api/v1/ontology/*` approval endpoints.
+
+---
+
+## References & books
+
+Arbio One's architecture and product methodology draw directly from two foundational frameworks:
+
+- **Ontology Pipeline** — [ontologypipeline.com/bookpage](https://www.ontologypipeline.com/bookpage): Inspires the 14-stage Ontology Factory (`/ontology`), three-box formalization (C-Box SKOS, T-Box OWL, A-Box instances), closed-world SHACL validation gates (`G1–G9`), SPARQL competency questions, and immutable SemVer governance with rollback.
+- **The Product Delight Model** *(Nesrine Changuel)* — [nesrinechanguel.substack.com/p/the-product-delight-model](https://nesrinechanguel.substack.com/p/the-product-delight-model): Inspires the `Fix → Delight → Earn` operating rule, the Guest Experience & Delight ontology module (`v1.1.0`), Basic vs. Performance vs. Delighter expectation gating, and Peak-End recovery gestures.
 
 ---
 
