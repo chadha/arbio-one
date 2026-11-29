@@ -6,7 +6,7 @@
 
 Big Berlin Hack 2026 · Arbio Track: *"From Guest Problem to Fixed"*
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-1C1B19?style=for-the-badge)](https://ais-pre-hu6hzow27s2yovgkapg2l4-1024012322636.europe-west2.run.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-1C1B19?style=for-the-badge)](https://arbio-intelligence-architect-106655877380.europe-west1.run.app/)
 [![Demo Video](https://img.shields.io/badge/Demo_Video-Watch_on_YouTube-B08D57?style=for-the-badge&logo=youtube&logoColor=F7F4EF)](https://youtu.be/2n3IeX9XESc)
 [![Narration Script](https://img.shields.io/badge/Script-Read_Timestamps-7A9A82?style=for-the-badge)](./docs/diagrams/pitch-demo-script.md)
 

@@ -1,5 +1,6 @@
 # Arbio One — 2-Minute Pitch & Live Demo Narration Script
 
+- **Live demo**: [https://arbio-intelligence-architect-106655877380.europe-west1.run.app/](https://arbio-intelligence-architect-106655877380.europe-west1.run.app/)
 - **Demo video**: [https://youtu.be/2n3IeX9XESc](https://youtu.be/2n3IeX9XESc)
 - **Format**: 1920×1080 · 30 fps · H.264 (`yuv420p`) + AAC stereo · Normalized to `-14 LUFS`
 - **Duration**: `2:00` (`0:00–0:30` Pitch · `0:30–2:00` Live Demo)
