@@ -48,7 +48,7 @@ Arbio One combines two operating pillars—**Anticipate** before the guest write
 A judge can trigger the full 8-stage pipeline from WhatsApp or directly in the browser with zero setup.
 
 ### Option A — WhatsApp Sandbox (if Twilio credentials are configured)
-1. Send `<!-- TODO: paste Twilio sandbox join phrase, e.g. join <word-word> -->` to `<!-- TODO: paste Twilio WhatsApp sandbox number -->`.
+1. In the Twilio Console (*Messaging → Try it out → Send a WhatsApp message*), join the sandbox by sending your sandbox join phrase (`join <sandbox-code>`) to your configured `TWILIO_WHATSAPP_FROM` sandbox number, and point the inbound webhook (`HTTP POST`) to `https://<your-host>/api/whatsapp/inbound`.
 2. Open `/team` in the browser to watch the live 8-stage trace stream via SSE (`GET /api/v1/live-demo/stream`). Any unmapped demo sender automatically maps to **Sophia Weber** (`Booking:BK-2026-1089`, `Property:BerlinApt108`), or bind your number via `TWILIO_DEMO_PHONE_OVERRIDE`.
 
 ### Option B — In-App Guest Phone Simulator (zero external dependencies)
@@ -321,9 +321,6 @@ All variables below are read server-side from `.env` (never committed). Leave op
 
 ## Team
 
-| Name | Role | Focus |
+| Name | Role | LinkedIn |
 | --- | --- | --- |
-| `<!-- TODO: Name 1 -->` | `<!-- TODO: Role -->` | `<!-- TODO: Focus area -->` |
-| `<!-- TODO: Name 2 -->` | `<!-- TODO: Role -->` | `<!-- TODO: Focus area -->` |
-| `<!-- TODO: Name 3 -->` | `<!-- TODO: Role -->` | `<!-- TODO: Focus area -->` |
-| `<!-- TODO: Name 4 -->` | `<!-- TODO: Role -->` | `<!-- TODO: Focus area -->` |
+| **Chadha Amara** | Solo Builder · AI Solutions Architecture, Ontology & Full-Stack Engineering | [linkedin.com/in/chadha-amara](https://www.linkedin.com/in/chadha-amara/) |
