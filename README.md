@@ -7,7 +7,7 @@
 Big Berlin Hack 2026 · Arbio Track: *"From Guest Problem to Fixed"*
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-1C1B19?style=for-the-badge)](https://ais-pre-hu6hzow27s2yovgkapg2l4-1024012322636.europe-west2.run.app)
-[![2-Min Pitch & Demo](https://img.shields.io/badge/2--Min_Pitch_%26_Demo-Watch_MP4-B08D57?style=for-the-badge)](./docs/diagrams/arbio-one-pitch-demo-2min.mp4)
+[![Demo Video](https://img.shields.io/badge/Demo_Video-Watch_on_YouTube-B08D57?style=for-the-badge&logo=youtube&logoColor=F7F4EF)](https://youtu.be/2n3IeX9XESc)
 [![Narration Script](https://img.shields.io/badge/Script-Read_Timestamps-7A9A82?style=for-the-badge)](./docs/diagrams/pitch-demo-script.md)
 
 </div>
@@ -209,7 +209,17 @@ curl -X POST http://localhost:3000/api/v1/live-demo/eval/run -H "Content-Type: a
 
 ## Hackathon sponsors & partner technologies
 
-Every Big Berlin Hack 2026 sponsor and technology listed below has a working, verifiable integration path in this repository.
+Every Big Berlin Hack 2026 sponsor and partner technology listed below has a working, verifiable integration path in this repository:
+
+- **Google Gemini (`@google/genai`)** — Intent/lane extraction (`gemini-4-hydrogen`), incident triage, portfolio/owner Q&A, and Gemini TTS (`gemini-3.8-flash-lite-tts`) voiceover
+- **Google Cloud & Firebase** — Cloud Run deployment target, Firebase Authentication, and Cloud Firestore persistence (`firestore.rules`)
+- **Twilio** — WhatsApp Business API inbound webhook (`X-Twilio-Signature` HMAC-SHA1 verification) and outbound REST replies
+- **Cognee** — Organizational memory and ontology knowledge-graph sync
+- **ClickHouse** — Real-time telemetry and SLA analytics export
+- **Gradium** — EU Voice API text-to-speech for incident briefings (`/api/voice/tts`)
+- **Tavily** — External appliance troubleshooting and vendor lookup search
+- **Langfuse** — Evaluation trace and experiment observability export
+- **Arbio** *(Track Partner)* — *"From Guest Problem to Fixed"* stay ontology, 5 live workflows, and `Fix → Delight → Earn` operating loop
 
 | Sponsor / Technology | Role in Arbio One | Where in the code |
 | --- | --- | --- |

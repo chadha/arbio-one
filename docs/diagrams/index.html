@@ -37,9 +37,9 @@
       background: #FBF9F5; border: 1px solid rgba(28, 27, 25, 0.12); border-radius: 20px;
       overflow: hidden; margin-bottom: 36px;
     }
-    .video-hero video {
+    .video-hero iframe {
       width: 100%; display: block; aspect-ratio: 16 / 9; background: #1C1B19;
-      border-bottom: 1px solid rgba(28, 27, 25, 0.08);
+      border: 0; border-bottom: 1px solid rgba(28, 27, 25, 0.08);
     }
     .video-meta {
       padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center;
@@ -51,23 +51,25 @@
 </head>
 <body>
   <div class="eyebrow">ARBIO ONE · BIG BERLIN HACK 2026</div>
-  <h1>Pitch Video, Live Demo &amp; Presentation Diagrams</h1>
-  <p class="lead">Watch or download the 2:00 narrated Pitch &amp; Live Demo video below (with Gemini TTS voiceover &amp; -14 LUFS mastered audio), or open any animated 16:9 diagram. Press <strong>C</strong> (or append <code>?clean=1</code>) to hide diagram controls, <strong>Space</strong> to pause, and <strong>R</strong> to replay.</p>
+  <h1>Demo Video &amp; Presentation Diagrams</h1>
+  <p class="lead">Watch the Arbio One pitch &amp; live demo video on YouTube below, or open any animated 16:9 diagram. Press <strong>C</strong> (or append <code>?clean=1</code>) to hide diagram controls, <strong>Space</strong> to pause, and <strong>R</strong> to replay.</p>
 
   <section class="video-hero">
-    <video controls preload="metadata" playsinline poster="./service-blueprint.png">
-      <source src="./arbio-one-pitch-demo-2min.mp4" type="video/mp4" />
-    </video>
+    <iframe
+      src="https://www.youtube.com/embed/2n3IeX9XESc"
+      title="Arbio One — Pitch & Live Demo"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
     <div class="video-meta">
       <div class="video-meta-text">
-        <div class="tag">FULL SUBMISSION VIDEO · 2:00 · 1920×1080 · 30FPS · H.264 + AAC (-14 LUFS)</div>
-        <h2>Arbio One — 2-Minute Pitch &amp; Live Demo (Narrated)</h2>
-        <p class="desc"><strong>Part 1 (0:00–0:30):</strong> 5 dark editorial pitch slides (Problem, Solution, Verified Proof, Built by Chadha Amara). <strong>Part 2 (0:30–2:00):</strong> Live walkthrough of Service Blueprint, Guest Concierge, Operations Cockpit (Story &amp; Engineer), 8-Stage Pipeline, Ontology Factory, 15/15 Evaluation Lab, and Portfolio Command Center — narrated with Gemini TTS.</p>
+        <div class="tag">YOUTUBE DEMO · 2:00 · 1080P · PITCH + LIVE WALKTHROUGH</div>
+        <h2>Arbio One — 2-Minute Pitch &amp; Live Demo</h2>
+        <p class="desc"><strong>Part 1 (0:00–0:30):</strong> 5 dark editorial pitch slides (Problem, Solution, Verified Proof, Built by Chadha Amara). <strong>Part 2 (0:30–2:00):</strong> Live walkthrough of Service Blueprint, Guest Concierge, Operations Cockpit (Story &amp; Engineer), 8-Stage Pipeline, Ontology Factory, 15/15 Evaluation Lab, and Portfolio Command Center.</p>
       </div>
       <div class="links">
-        <a class="primary" href="./arbio-one-pitch-demo-2min.mp4" download="arbio-one-pitch-demo-2min.mp4">Download 2:00 MP4 (1080p)</a>
+        <a class="primary" href="https://youtu.be/2n3IeX9XESc" target="_blank" rel="noopener">Watch on YouTube</a>
         <a href="./pitch-demo-script.md" target="_blank" rel="noopener">Read Narration Script</a>
-        <a href="./arbio-one-demo-90s.mp4" download="arbio-one-demo-90s.mp4">Download 1:30 Demo Only</a>
       </div>
     </div>
   </section>

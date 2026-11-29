@@ -41,22 +41,33 @@ export function useLiveOntologyDemo(): LiveOntologyDemoController {
   const [error, setError] = useState<string | null>(null);
   const esRef = useRef<EventSource | null>(null);
 
-  const loadSnapshot = useCallback(async () => {
+  const loadSnapshot = useCallback(async (attempt = 0): Promise<void> => {
     try {
       const res = await fetch('/api/v1/live-demo/state');
-      if (!res.ok) throw new Error(`Failed to fetch live demo state (${res.status})`);
+      if (res.status === 429 || !res.ok) {
+        if (attempt < 2) {
+          setTimeout(() => {
+            void loadSnapshot(attempt + 1);
+          }, 1500 * (attempt + 1));
+        }
+        return;
+      }
       const data = (await res.json()) as LiveDemoStateSnapshot;
       setSnapshot(data);
       setError(null);
-      if (data.traces[0] && !activeTraceId) {
-        setActiveTraceId(data.traces[0].id);
+      if (data.traces[0]) {
+        setActiveTraceId((prev) => prev ?? data.traces[0].id);
       }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to reach Live Demo API.');
+    } catch {
+      if (attempt < 2) {
+        setTimeout(() => {
+          void loadSnapshot(attempt + 1);
+        }, 1500 * (attempt + 1));
+      }
     } finally {
       setIsLoading(false);
     }
-  }, [activeTraceId]);
+  }, []);
 
   useEffect(() => {
     void loadSnapshot();
@@ -76,6 +87,7 @@ export function useLiveOntologyDemo(): LiveOntologyDemoController {
       try {
         const data = JSON.parse((evt as MessageEvent).data) as LiveDemoStateSnapshot;
         setSnapshot(data);
+        setError(null);
         setIsLoading(false);
         setStreamConnected(true);
         if (data.traces[0]) {

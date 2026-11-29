@@ -1,6 +1,6 @@
 # Arbio One — 2-Minute Pitch & Live Demo Narration Script
 
-- **Output file**: `docs/diagrams/arbio-one-pitch-demo-2min.mp4`
+- **Demo video**: [https://youtu.be/2n3IeX9XESc](https://youtu.be/2n3IeX9XESc)
 - **Format**: 1920×1080 · 30 fps · H.264 (`yuv420p`) + AAC stereo · Normalized to `-14 LUFS`
 - **Duration**: `2:00` (`0:00–0:30` Pitch · `0:30–2:00` Live Demo)
 - **Word count**: `290 words` (`70` pitch · `220` demo)
@@ -23,7 +23,7 @@
 
 ## Part 2 — Live Demo (`0:30–2:00` · 220 words)
 
-| Timestamp | Visual on Screen (`arbio-one-demo-90s.mp4`) | Narration |
+| Timestamp | Visual on Screen | Narration |
 | --- | --- | --- |
 | `0:30–0:36` | **Demo Intro Card**: *"Arbio One — Guests never have to ask. Problems are fixed in one conversation."* | One promise drives the product: problems are fixed in a single conversation. |
 | `0:36–0:45` | **Service Blueprint** (`/diagrams/service-blueprint.html`): Animated 6-stage journey & `Fix → Delight → Earn` policy gate | Here is the Service Blueprint. Arbio One anticipates questions before arrival, and when something breaks, enforces Fix, then Delight, then Earn — never upselling prematurely. |
