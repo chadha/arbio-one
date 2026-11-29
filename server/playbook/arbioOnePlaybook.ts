@@ -4,7 +4,7 @@ import type {
   PlaybookScenario,
   ScenarioSimulationResult,
   SimulationStepTrace,
-} from '../../shared/playbookTypes.js';
+} from '../../shared/playbookTypes.ts';
 
 export const ARBIO_ONE_PROMISE =
   'You explain it once. Arbio understands the whole situation. Arbio takes care of the rest.';

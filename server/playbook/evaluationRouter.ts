@@ -5,18 +5,18 @@ import type {
   ExperimentArm,
   ExperimentSummary,
   SessionRunRecord,
-} from '../../shared/evaluationTypes.js';
-import { getGeminiModelName } from '../services/gemini.js';
-import { EVALUATION_DIMENSION_WEIGHTS } from '../../evaluation/evaluators/index.js';
-import { HARD_SAFETY_GATE_LABELS } from '../../evaluation/evaluators/policy.js';
-import { loadEvaluationDatasets } from '../../evaluation/experiments/datasetLoader.js';
-import { getObservabilityStatus } from '../../evaluation/experiments/observability.js';
+} from '../../shared/evaluationTypes.ts';
+import { getGeminiModelName } from '../services/gemini.ts';
+import { EVALUATION_DIMENSION_WEIGHTS } from '../../evaluation/evaluators/index.ts';
+import { HARD_SAFETY_GATE_LABELS } from '../../evaluation/evaluators/policy.ts';
+import { loadEvaluationDatasets } from '../../evaluation/experiments/datasetLoader.ts';
+import { getObservabilityStatus } from '../../evaluation/experiments/observability.ts';
 import {
   BENCHMARK_GEMINI_MODELS,
   buildFailureAnalysis,
   runEvaluationExperiment,
   runLiveGeminiScenarioEval,
-} from '../../evaluation/experiments/runner.js';
+} from '../../evaluation/experiments/runner.ts';
 
 export const evaluationRouter = Router();
 

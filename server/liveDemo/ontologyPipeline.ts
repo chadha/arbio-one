@@ -12,9 +12,9 @@ import type {
   RdfTriple,
   ShaclCheckResult,
   SparqlEvidenceResult,
-} from '../../shared/livePipelineTypes.js';
-import { LiveDemoStore, liveDemoStore } from './liveDemoStore.js';
-import { sanitizeMediaUrl, sendTwilioWhatsAppMessage } from './twilioService.js';
+} from '../../shared/livePipelineTypes.ts';
+import { LiveDemoStore, liveDemoStore } from './liveDemoStore.ts';
+import { sanitizeMediaUrl, sendTwilioWhatsAppMessage } from './twilioService.ts';
 
 export interface ProcessGuestMessageInput {
   channel: LiveChannel;

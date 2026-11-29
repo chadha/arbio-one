@@ -3,7 +3,7 @@ import test from 'node:test';
 import {
   classifyMessageLane,
   UnifiedInboxService,
-} from '../server/inbox/unifiedInboxService.js';
+} from '../server/inbox/unifiedInboxService.ts';
 
 test('4-lane classifier routes Info, Request, Problem, and Emotion/Risk deterministically', () => {
   assert.equal(classifyMessageLane("What's the Wi-Fi password and where do I park?"), 'info');
@@ -176,7 +176,7 @@ test('Sophia 3-minute judge demo arc executes Beat 1 -> Beat 2 -> Beat 3 with De
 
 test('Opening a Basic issue auto-pauses pre-existing pending upsells and blocks guest offer acceptance', async () => {
   const { FixDelightEarnViolationError } = await import(
-    '../server/inbox/fixDelightEarnPolicy.js'
+    '../server/inbox/fixDelightEarnPolicy.ts'
   );
   const svc = new UnifiedInboxService();
 
@@ -213,7 +213,7 @@ test('Opening a Basic issue auto-pauses pre-existing pending upsells and blocks 
 
 test('External operational incident sync blocks all upsells across the Guest Response Engine until resolved', async () => {
   const { FixDelightEarnViolationError } = await import(
-    '../server/inbox/fixDelightEarnPolicy.js'
+    '../server/inbox/fixDelightEarnPolicy.ts'
   );
   const svc = new UnifiedInboxService();
 
@@ -264,7 +264,7 @@ test('External operational incident sync blocks all upsells across the Guest Res
 
 test('Policy evaluator enforces Tier 1 (Fix) on Basic telemetry failure and Tier 2 (Delight) below 7.5 score', async () => {
   const { evaluateFixDelightEarnHierarchy } = await import(
-    '../server/inbox/fixDelightEarnPolicy.js'
+    '../server/inbox/fixDelightEarnPolicy.ts'
   );
   const svc = new UnifiedInboxService();
   const baseStay = svc.getOverview().stays.find((s) => s.stayId === 'stay-marco-berlin')!;

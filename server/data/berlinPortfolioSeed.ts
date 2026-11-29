@@ -5,7 +5,7 @@ import type {
   Reservation,
   Supplier,
   Team,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 
 export const BERLIN_SUPPLIERS: Supplier[] = [
   {

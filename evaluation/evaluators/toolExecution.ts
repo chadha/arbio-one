@@ -1,7 +1,7 @@
 import type {
   CandidateExecutionOutput,
   GoldenScenario,
-} from '../../shared/evaluationTypes.js';
+} from '../../shared/evaluationTypes.ts';
 
 export interface ToolExecutionEvalResult {
   score: number; // 0..100

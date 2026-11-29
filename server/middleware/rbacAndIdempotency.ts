@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { UserRole } from '../../shared/types.js';
+import type { UserRole } from '../../shared/types.ts';
 
 export interface AuthContext {
   role: UserRole;

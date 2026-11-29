@@ -2,8 +2,8 @@ import { Router } from 'express';
 import type {
   ArbioOnePlaybookPayload,
   ScenarioSimulationResult,
-} from '../../shared/playbookTypes.js';
-import { memoryService } from '../../services/MemoryService.js';
+} from '../../shared/playbookTypes.ts';
+import { memoryService } from '../../services/MemoryService.ts';
 import {
   ARBIO_ONE_OPERATING_PRINCIPLE,
   ARBIO_ONE_PROMISE,
@@ -11,7 +11,7 @@ import {
   AUTONOMY_LEVEL_SPECS,
   computeArbioOneScorecard,
   simulatePlaybookScenario,
-} from './arbioOnePlaybook.js';
+} from './arbioOnePlaybook.ts';
 
 export const playbookRouter = Router();
 

@@ -2,9 +2,9 @@ import type {
   LiveEvalCaseResult,
   LiveEvalSuiteReport,
   LiveLane,
-} from '../../shared/livePipelineTypes.js';
-import { liveDemoStore } from './liveDemoStore.js';
-import { processGuestMessage } from './ontologyPipeline.js';
+} from '../../shared/livePipelineTypes.ts';
+import { liveDemoStore } from './liveDemoStore.ts';
+import { processGuestMessage } from './ontologyPipeline.ts';
 
 interface EvalCaseSpec {
   caseId: string;

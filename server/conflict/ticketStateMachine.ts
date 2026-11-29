@@ -1,4 +1,4 @@
-import type { ConflictTicketState } from '../../shared/conflictTypes.js';
+import type { ConflictTicketState } from '../../shared/conflictTypes.ts';
 
 export const CONFLICT_TICKET_STATES: readonly ConflictTicketState[] = [
   'Submitted',

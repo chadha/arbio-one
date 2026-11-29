@@ -11,12 +11,12 @@ import type {
   StayOfferProposal,
   UnifiedInboxOverviewPayload,
   UnifiedStayRecord,
-} from '../../shared/inboxTypes.js';
+} from '../../shared/inboxTypes.ts';
 import {
   assertUpsellActionAllowed,
   evaluateFixDelightEarnHierarchy,
   FixDelightEarnViolationError,
-} from './fixDelightEarnPolicy.js';
+} from './fixDelightEarnPolicy.ts';
 
 function makeId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;

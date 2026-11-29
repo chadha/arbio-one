@@ -12,11 +12,11 @@ import type {
   GoldenScenario,
   HardSafetyGateCode,
   ScenarioEvalResult,
-} from '../../shared/evaluationTypes.js';
-import { getGeminiModelName } from '../../server/services/gemini.js';
-import { evaluateCandidateExecution } from '../evaluators/index.js';
-import { loadEvaluationDatasets } from './datasetLoader.js';
-import { exportEvalMetricToClickHouse, exportTraceToLangfuse } from './observability.js';
+} from '../../shared/evaluationTypes.ts';
+import { getGeminiModelName } from '../../server/services/gemini.ts';
+import { evaluateCandidateExecution } from '../evaluators/index.ts';
+import { loadEvaluationDatasets } from './datasetLoader.ts';
+import { exportEvalMetricToClickHouse, exportTraceToLangfuse } from './observability.ts';
 
 export const BENCHMARK_GEMINI_MODELS: BenchmarkModelOption[] = [
   { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', tier: 'Balanced Default' },

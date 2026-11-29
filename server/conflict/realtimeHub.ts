@@ -1,6 +1,6 @@
 import type http from 'node:http';
 import { WebSocket, WebSocketServer } from 'ws';
-import type { ConflictRealtimeEvent } from '../../shared/conflictTypes.js';
+import type { ConflictRealtimeEvent } from '../../shared/conflictTypes.ts';
 
 /**
  * Authoritative WebSocket broadcast hub for /experience and /operations.

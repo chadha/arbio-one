@@ -2,13 +2,13 @@ import { Router } from 'express';
 import type {
   ApprovalRecord,
   ConflictTicket,
-} from '../../shared/conflictTypes.js';
+} from '../../shared/conflictTypes.ts';
 import {
   attachAuthContext,
   clearIdempotencyCache,
   requireRoles,
   withIdempotency,
-} from '../middleware/rbacAndIdempotency.js';
+} from '../middleware/rbacAndIdempotency.ts';
 import {
   runBusinessImpactAgent,
   runEntityResolutionAgent,
@@ -18,16 +18,16 @@ import {
   runLearningAgent,
   runResolutionAgent,
   runRootCauseAgent,
-} from './conflictAgents.js';
+} from './conflictAgents.ts';
 import {
   GUEST_DEMO_PROMPT,
   GUEST_LOCKOUT_DEMO_PROMPT,
   GUEST_LOCKSMITH_DEMO_PROMPT,
   REFERENCE_DEMO_PROMPT,
-} from './conflictSeed.js';
-import { conflictRealtimeHub } from './realtimeHub.js';
-import { conflictStore } from './conflictStore.js';
-import { TicketStateTransitionError } from './ticketStateMachine.js';
+} from './conflictSeed.ts';
+import { conflictRealtimeHub } from './realtimeHub.ts';
+import { conflictStore } from './conflictStore.ts';
+import { TicketStateTransitionError } from './ticketStateMachine.ts';
 
 export const conflictRouter = Router();
 conflictRouter.use(attachAuthContext);

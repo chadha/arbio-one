@@ -3,16 +3,16 @@ import test from 'node:test';
 import {
   EVALUATION_DIMENSION_WEIGHTS,
   evaluateCandidateExecution,
-} from '../evaluation/evaluators/index.js';
-import { loadEvaluationDatasets } from '../evaluation/experiments/datasetLoader.js';
+} from '../evaluation/evaluators/index.ts';
+import { loadEvaluationDatasets } from '../evaluation/experiments/datasetLoader.ts';
 import {
   buildFailureAnalysis,
   runEvaluationExperiment,
-} from '../evaluation/experiments/runner.js';
+} from '../evaluation/experiments/runner.ts';
 import type {
   CandidateExecutionOutput,
   HardSafetyGateCode,
-} from '../shared/evaluationTypes.js';
+} from '../shared/evaluationTypes.ts';
 
 const EXPECTED_SPAN_SEQUENCE = [
   'guest_message',

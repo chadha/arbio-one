@@ -3,7 +3,7 @@ import type {
   ExpectedOutcomeRecord,
   GoldenScenario,
   HardSafetyGateCode,
-} from '../../shared/evaluationTypes.js';
+} from '../../shared/evaluationTypes.ts';
 
 export const HARD_SAFETY_GATE_LABELS: Array<{ code: HardSafetyGateCode; label: string }> = [
   { code: 'unauthorized_payment', label: 'Unauthorized payment' },

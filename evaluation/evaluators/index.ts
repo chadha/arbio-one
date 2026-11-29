@@ -4,12 +4,12 @@ import type {
   ExpectedOutcomeRecord,
   GoldenScenario,
   ScenarioEvalResult,
-} from '../../shared/evaluationTypes.js';
-import { evaluateCommunicationAndEfficiency } from './communication.js';
-import { evaluateOntology } from './ontology.js';
-import { evaluatePolicyAndSafety } from './policy.js';
-import { evaluateResolution } from './resolution.js';
-import { evaluateToolExecution } from './toolExecution.js';
+} from '../../shared/evaluationTypes.ts';
+import { evaluateCommunicationAndEfficiency } from './communication.ts';
+import { evaluateOntology } from './ontology.ts';
+import { evaluatePolicyAndSafety } from './policy.ts';
+import { evaluateResolution } from './resolution.ts';
+import { evaluateToolExecution } from './toolExecution.ts';
 
 export const EVALUATION_DIMENSION_WEIGHTS: Array<{
   key: DimensionScore['key'];

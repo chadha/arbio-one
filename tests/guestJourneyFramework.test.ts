@@ -3,13 +3,13 @@ import test from 'node:test';
 import {
   GUEST_DELIGHT_FRAMEWORK,
   GuestJourneyService,
-} from '../server/delight/guestJourneyService.js';
+} from '../server/delight/guestJourneyService.ts';
 import {
   evaluateGateG6,
   evaluateGateG7,
-} from '../server/ontology/formalizerAndValidators.js';
-import { GUEST_DELIGHT_MODULE_NAME } from '../server/ontology/guestDelightOntologyModule.js';
-import { OntologyFactoryOrchestrator } from '../server/ontology/pipelineOrchestrator.js';
+} from '../server/ontology/formalizerAndValidators.ts';
+import { GUEST_DELIGHT_MODULE_NAME } from '../server/ontology/guestDelightOntologyModule.ts';
+import { OntologyFactoryOrchestrator } from '../server/ontology/pipelineOrchestrator.ts';
 
 test('Guest Delight Framework defines all 7 stages with Kano expectations, signals, agent actions, KPIs, and Peak-End weights', () => {
   assert.equal(GUEST_DELIGHT_FRAMEWORK.length, 7);

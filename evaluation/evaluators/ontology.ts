@@ -2,7 +2,7 @@ import type {
   CandidateExecutionOutput,
   ExpectedOutcomeRecord,
   GoldenScenario,
-} from '../../shared/evaluationTypes.js';
+} from '../../shared/evaluationTypes.ts';
 
 export interface OntologyEvalResult {
   score: number; // 0..100

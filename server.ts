@@ -3,14 +3,13 @@ import express from 'express';
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import type {
   Incident,
   OnboardingGapScanResult,
   PmsPlatform,
   Property,
   TribalMemoryCard,
-} from './shared/types.js';
+} from './shared/types.ts';
 import {
   answerExecutivePortfolioQuestion,
   answerOwnerCommercialQuestionWithGemini,
@@ -18,25 +17,25 @@ import {
   draftTribalMemoryWithGemini,
   evaluateGuestFollowUpWithGemini,
   scanAcquiredPropertyGapsWithGemini,
-} from './server/services/gemini.js';
-import { runDeterministicEvalSuite } from './server/services/evalSuite.js';
-import { memoryService } from './services/MemoryService.js';
-import { computePropertyCommercialMetrics } from './server/services/ownerIntelligence.js';
+} from './server/services/gemini.ts';
+import { runDeterministicEvalSuite } from './server/services/evalSuite.ts';
+import { memoryService } from './services/MemoryService.ts';
+import { computePropertyCommercialMetrics } from './server/services/ownerIntelligence.ts';
 import {
   getProviderStatuses,
   markProviderCallError,
   markProviderCallSuccess,
   searchTavilyTroubleshooting,
   synthesizeGradiumVoice,
-} from './server/services/partners.js';
-import { evaluateResolutionPolicy } from './server/services/policyEngine.js';
-import { opsStore } from './server/store.js';
-import { v1Router } from './server/routes/v1Router.js';
-import { whatsappRouter } from './server/liveDemo/whatsappRouter.js';
-import { conflictRealtimeHub } from './server/conflict/realtimeHub.js';
-import { conflictStore } from './server/conflict/conflictStore.js';
+} from './server/services/partners.ts';
+import { evaluateResolutionPolicy } from './server/services/policyEngine.ts';
+import { opsStore } from './server/store.ts';
+import { v1Router } from './server/routes/v1Router.ts';
+import { whatsappRouter } from './server/liveDemo/whatsappRouter.ts';
+import { conflictRealtimeHub } from './server/conflict/realtimeHub.ts';
+import { conflictStore } from './server/conflict/conflictStore.ts';
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 async function startServer() {
   const app = express();
@@ -1392,10 +1391,12 @@ async function startServer() {
     }
   });
 
-  const isProd = process.env.NODE_ENV === 'production';
+  const isProd =
+    process.env.NODE_ENV === 'production' || Boolean(process.env.K_SERVICE);
   const distDir = path.resolve(process.cwd(), 'dist');
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

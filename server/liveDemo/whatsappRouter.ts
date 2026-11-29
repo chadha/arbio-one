@@ -1,11 +1,11 @@
 import express, { Router } from 'express';
-import { liveDemoStore } from './liveDemoStore.js';
-import { processGuestMessage } from './ontologyPipeline.js';
+import { liveDemoStore } from './liveDemoStore.ts';
+import { processGuestMessage } from './ontologyPipeline.ts';
 import {
   sanitizeMediaUrl,
   sendTwilioWhatsAppMessage,
   validateTwilioSignature,
-} from './twilioService.js';
+} from './twilioService.ts';
 
 export const whatsappRouter = Router();
 

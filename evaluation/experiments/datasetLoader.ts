@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { ExpectedOutcomeRecord, GoldenScenario } from '../../shared/evaluationTypes.js';
+import type { ExpectedOutcomeRecord, GoldenScenario } from '../../shared/evaluationTypes.ts';
 
 function readJsonl<T>(relativePath: string): T[] {
   const fullPath = path.resolve(process.cwd(), relativePath);

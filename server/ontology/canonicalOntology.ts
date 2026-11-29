@@ -10,9 +10,9 @@ import type {
   ShaclNodeShapeDefinition,
   SkosConcept,
   SourceDocumentKind,
-} from '../../shared/ontologyTypes.js';
-import { buildFormalizedArtifacts } from './formalizerAndValidators.js';
-import { GUEST_EXPERIENCE_DELIGHT_PRESET } from './guestDelightOntologyModule.js';
+} from '../../shared/ontologyTypes.ts';
+import { buildFormalizedArtifacts } from './formalizerAndValidators.ts';
+import { GUEST_EXPERIENCE_DELIGHT_PRESET } from './guestDelightOntologyModule.ts';
 
 export const ARBIO_DOMAIN_MODULES = [
   'Guest',

@@ -7,8 +7,8 @@ import {
   evaluateEmpathyGuardrail,
   ProductDelightService,
   productDelightService,
-} from '../server/delight/delightService.js';
-import { v1Router } from '../server/routes/v1Router.js';
+} from '../server/delight/delightService.ts';
+import { v1Router } from '../server/routes/v1Router.ts';
 
 test('Gate 1 (Anti-Exclusion & Empathy Guardrail): suppresses Surprise/Fun/Upsell on bereavement, medical emergency, lockout in rain, and active complaints', () => {
   const bereavement = evaluateEmpathyGuardrail({

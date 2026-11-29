@@ -11,7 +11,7 @@ import type {
   Supplier,
   Technician,
   TribalMemoryCard,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 
 export interface CampaignOverrideState {
   status: 'pending' | 'approved' | 'rejected';

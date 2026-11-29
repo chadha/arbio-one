@@ -5,14 +5,14 @@ import express from 'express';
 
 process.env.ARBIO_DISABLE_FILE_PERSISTENCE = 'true';
 
-import { conflictRouter } from '../server/conflict/conflictRouter.js';
-import { REFERENCE_DEMO_PROMPT } from '../server/conflict/conflictSeed.js';
+import { conflictRouter } from '../server/conflict/conflictRouter.ts';
+import { REFERENCE_DEMO_PROMPT } from '../server/conflict/conflictSeed.ts';
 import {
   ALLOWED_TICKET_TRANSITIONS,
   assertValidTicketTransition,
   CONFLICT_TICKET_STATES,
   TicketStateTransitionError,
-} from '../server/conflict/ticketStateMachine.js';
+} from '../server/conflict/ticketStateMachine.ts';
 
 let server: http.Server;
 let baseUrl = '';

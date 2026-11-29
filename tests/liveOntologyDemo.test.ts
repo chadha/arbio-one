@@ -1,16 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LiveDemoStore } from '../server/liveDemo/liveDemoStore.js';
+import { LiveDemoStore } from '../server/liveDemo/liveDemoStore.ts';
 import {
   decideLiveApprovalAction,
   processGuestMessage,
-} from '../server/liveDemo/ontologyPipeline.js';
-import { runLiveEvalSuite } from '../server/liveDemo/liveEvalSuite.js';
+} from '../server/liveDemo/ontologyPipeline.ts';
+import { runLiveEvalSuite } from '../server/liveDemo/liveEvalSuite.ts';
 import {
   computeTwilioSignature,
   sanitizeMediaUrl,
   validateTwilioSignature,
-} from '../server/liveDemo/twilioService.js';
+} from '../server/liveDemo/twilioService.ts';
 
 test('Twilio X-Twilio-Signature HMAC-SHA1 validation passes valid signature and rejects tampered/missing', () => {
   const token = 'test-twilio-auth-token-98765';

@@ -1,4 +1,4 @@
-import type { OntologyPrinciple } from '../../shared/ontologyTypes.js';
+import type { OntologyPrinciple } from '../../shared/ontologyTypes.ts';
 
 const BOOK_SOURCE =
   'Jessica Talisman, Ontology Pipeline®: A Framework for Knowledge Engineering (Technics Publications, 2026)';

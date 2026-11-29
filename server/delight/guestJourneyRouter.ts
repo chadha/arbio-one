@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import type { GuestActionKind, JourneyStageId, KanoExpectationType, LinkedStayIncident } from '../../shared/guestJourneyTypes.js';
-import { guestJourneyService } from './guestJourneyService.js';
+import type { GuestActionKind, JourneyStageId, KanoExpectationType, LinkedStayIncident } from '../../shared/guestJourneyTypes.ts';
+import { guestJourneyService } from './guestJourneyService.ts';
 
 export const guestJourneyRouter = Router();
 

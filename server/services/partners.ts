@@ -3,8 +3,8 @@ import type {
   EvidenceItem,
   Property,
   ProviderStatus,
-} from '../../shared/types.js';
-import { getGeminiModelName } from './gemini.js';
+} from '../../shared/types.ts';
+import { getGeminiModelName } from './gemini.ts';
 
 const GRADIUM_EU_TTS = 'https://eu.api.gradium.ai/api/speech/tts';
 const TAVILY_SEARCH_URL = 'https://api.tavily.com/search';

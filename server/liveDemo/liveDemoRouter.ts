@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { liveDemoStore } from './liveDemoStore.js';
-import { runLiveEvalSuite } from './liveEvalSuite.js';
-import { decideLiveApprovalAction, processGuestMessage } from './ontologyPipeline.js';
-import { sanitizeMediaUrl } from './twilioService.js';
+import { liveDemoStore } from './liveDemoStore.ts';
+import { runLiveEvalSuite } from './liveEvalSuite.ts';
+import { decideLiveApprovalAction, processGuestMessage } from './ontologyPipeline.ts';
+import { sanitizeMediaUrl } from './twilioService.ts';
 
 export const liveDemoRouter = Router();
 

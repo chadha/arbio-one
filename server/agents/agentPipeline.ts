@@ -15,11 +15,11 @@ import type {
   Technician,
   TribalMemoryCard,
   WorkOrder,
-} from '../../shared/types.js';
-import { memoryService } from '../../services/MemoryService.js';
-import { diagnoseIncidentWithGemini } from '../services/gemini.js';
-import { markProviderCallError, markProviderCallSuccess, searchTavilyTroubleshooting } from '../services/partners.js';
-import { evaluateResolutionPolicy, selectBestTechnician } from '../services/policyEngine.js';
+} from '../../shared/types.ts';
+import { memoryService } from '../../services/MemoryService.ts';
+import { diagnoseIncidentWithGemini } from '../services/gemini.ts';
+import { markProviderCallError, markProviderCallSuccess, searchTavilyTroubleshooting } from '../services/partners.ts';
+import { evaluateResolutionPolicy, selectBestTechnician } from '../services/policyEngine.ts';
 
 // ============================================================================
 // EXPLICIT TYPED AGENT CONTRACTS (Agents 1 through 7)

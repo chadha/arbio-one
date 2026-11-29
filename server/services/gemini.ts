@@ -16,7 +16,7 @@ import type {
   RecurrenceCluster,
   Reservation,
   TribalMemoryCard,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 
 const DEFAULT_MODEL = 'gemini-4-hydrogen';
 

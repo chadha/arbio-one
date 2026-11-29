@@ -7,16 +7,16 @@ import type {
   ConflictTicket,
   ConflictTicketState,
   LearningRecord,
-} from '../../shared/conflictTypes.js';
+} from '../../shared/conflictTypes.ts';
 import {
   buildConflictSeedDataset,
   type ConflictBusinessDataset,
-} from './conflictSeed.js';
+} from './conflictSeed.ts';
 import {
   assertValidTicketTransition,
   CONFLICT_TICKET_STATES,
   type TicketTransitionGuard,
-} from './ticketStateMachine.js';
+} from './ticketStateMachine.ts';
 
 interface PersistedConflictStore {
   dataset: ConflictBusinessDataset;

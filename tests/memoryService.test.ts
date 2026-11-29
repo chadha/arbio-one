@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MemoryService } from '../services/MemoryService.js';
+import { MemoryService } from '../services/MemoryService.ts';
 import type {
   Incident,
   OperationalGraphSnapshot,
   Property,
   TribalMemoryCard,
-} from '../shared/types.js';
+} from '../shared/types.ts';
 
 const sampleProperty: Property = {
   id: 'prop-mitte-204',
@@ -229,7 +229,7 @@ test('MemoryService falls back cleanly to local ORG mirror when Cognee credentia
 });
 
 test('Client src/services/MemoryService maps verified resolutions to structured knowledge graph nodes and fetches playbooks', async () => {
-  const { MemoryService: ClientMemoryService } = await import('../src/services/MemoryService.js');
+  const { MemoryService: ClientMemoryService } = await import('../src/services/MemoryService.ts');
 
   const requests: Array<{ url: string; method?: string; body?: string }> = [];
   const mockFetch: typeof fetch = async (input, init) => {

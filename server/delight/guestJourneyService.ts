@@ -14,7 +14,7 @@ import type {
   StageJourneySnapshot,
   StayFactualRecord,
   StayJourneyState,
-} from '../../shared/guestJourneyTypes.js';
+} from '../../shared/guestJourneyTypes.ts';
 
 export const SHACL_APPROVAL_COST_THRESHOLD_EUR = 25;
 export const FAST_RECOVERY_SLA_MINUTES = 60;

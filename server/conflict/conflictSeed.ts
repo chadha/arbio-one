@@ -6,7 +6,7 @@ import type {
   ConflictBooking,
   ConflictCustomer,
   ConflictPolicy,
-} from '../../shared/conflictTypes.js';
+} from '../../shared/conflictTypes.ts';
 
 export interface ConflictBusinessDataset {
   customers: ConflictCustomer[];

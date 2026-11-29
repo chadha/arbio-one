@@ -3,7 +3,7 @@ import type {
   ClickHouseEvent,
   DemoScenario,
   Incident,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 
 export const INITIAL_ARBIO_DATASET: ArbioPortfolioDataset = {
   properties: [

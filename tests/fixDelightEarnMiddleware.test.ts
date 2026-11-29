@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import type { ReplyCardDraft, UnifiedStayRecord } from '../shared/inboxTypes.js';
-import type { Incident } from '../shared/types.js';
+import type { ReplyCardDraft, UnifiedStayRecord } from '../shared/inboxTypes.ts';
+import type { Incident } from '../shared/types.ts';
 import {
   evaluateStayBasicExpectations,
   filterRenderableRevenueCards,
   guardDraftResponse,
-} from '../src/middleware/fixDelightEarnMiddleware.js';
-import { fixDelightEarnMiddleware } from '../src/hooks/useUnifiedInbox.js';
+} from '../src/middleware/fixDelightEarnMiddleware.ts';
+import { fixDelightEarnMiddleware } from '../src/hooks/useUnifiedInbox.ts';
 
 function makeHealthyStay(overrides?: Partial<UnifiedStayRecord>): UnifiedStayRecord {
   return {

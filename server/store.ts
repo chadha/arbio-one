@@ -23,31 +23,31 @@ import type {
   TribalMemoryCard,
   UserRole,
   WorkOrder,
-} from '../shared/types.js';
+} from '../shared/types.ts';
 import {
   DEMO_SCENARIOS,
   INITIAL_ARBIO_DATASET,
   INITIAL_CLICKHOUSE_EVENTS,
   INITIAL_HISTORICAL_INCIDENTS,
-} from './data/arbioDataset.js';
-import { buildExpandedBerlinPortfolio } from './data/berlinPortfolioSeed.js';
-import { runTechnicianSupportAgent } from './agents/agentPipeline.js';
-import { localPersistence } from './persistence/localFileAdapter.js';
+} from './data/arbioDataset.ts';
+import { buildExpandedBerlinPortfolio } from './data/berlinPortfolioSeed.ts';
+import { runTechnicianSupportAgent } from './agents/agentPipeline.ts';
+import { localPersistence } from './persistence/localFileAdapter.ts';
 import {
   buildOperationalResolutionGraph,
   computeRecurrenceClusters,
   findPortfolioCorrelationForIncident,
   type CampaignOverrideState,
-} from './services/graphEngine.js';
-import { getProviderStatuses, persistEventToClickHouse } from './services/partners.js';
-import { selectBestTechnician } from './services/policyEngine.js';
+} from './services/graphEngine.ts';
+import { getProviderStatuses, persistEventToClickHouse } from './services/partners.ts';
+import { selectBestTechnician } from './services/policyEngine.ts';
 import {
   assertValidLifecycleTransition,
   createLifecycleEntry,
   mapLifecycleToLegacyStatus,
   RESOLUTION_LIFECYCLE_STATES,
   type TransitionGuardContext,
-} from './workflow/lifecycleMachine.js';
+} from './workflow/lifecycleMachine.ts';
 
 interface PersistedStoreState {
   properties: Property[];

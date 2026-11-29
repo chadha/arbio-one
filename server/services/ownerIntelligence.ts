@@ -4,7 +4,7 @@ import type {
   Property,
   PropertyCommercialMetrics,
   RecurrenceCluster,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 
 /**
  * Deterministic Commercial & Owner Retention Engine.

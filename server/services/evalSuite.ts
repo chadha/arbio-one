@@ -9,13 +9,13 @@ import type {
   Supplier,
   Technician,
   TribalMemoryCard,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 import {
   buildOperationalResolutionGraph,
   computeRecurrenceClusters,
-} from './graphEngine.js';
-import { computePropertyCommercialMetrics } from './ownerIntelligence.js';
-import { evaluateResolutionPolicy } from './policyEngine.js';
+} from './graphEngine.ts';
+import { computePropertyCommercialMetrics } from './ownerIntelligence.ts';
+import { evaluateResolutionPolicy } from './policyEngine.ts';
 
 /**
  * Executable Deterministic Workflow & Policy Evaluation Suite.

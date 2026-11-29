@@ -2,7 +2,7 @@ import type {
   IncidentStatus,
   LifecycleTransitionEntry,
   ResolutionLifecycleState,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 
 export const RESOLUTION_LIFECYCLE_STATES: readonly ResolutionLifecycleState[] = [
   'Delegated',

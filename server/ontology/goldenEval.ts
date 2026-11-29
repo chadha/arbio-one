@@ -2,8 +2,8 @@ import type {
   GoldenOntologyCaseResult,
   GoldenOntologyEvalReport,
   OntologyVersionSnapshot,
-} from '../../shared/ontologyTypes.js';
-import { createInitialCanonicalSnapshot } from './canonicalOntology.js';
+} from '../../shared/ontologyTypes.ts';
+import { createInitialCanonicalSnapshot } from './canonicalOntology.ts';
 import {
   computeSemanticDiff,
   evaluateGateG1,
@@ -12,9 +12,9 @@ import {
   evaluateGateG6,
   evaluateGateG7,
   evaluateGateG8,
-} from './formalizerAndValidators.js';
-import { OntologyFactoryOrchestrator } from './pipelineOrchestrator.js';
-import { createInitialRuntimeConsumers } from './runtimeSync.js';
+} from './formalizerAndValidators.ts';
+import { OntologyFactoryOrchestrator } from './pipelineOrchestrator.ts';
+import { createInitialRuntimeConsumers } from './runtimeSync.ts';
 
 function cloneSnapshot(base: OntologyVersionSnapshot): OntologyVersionSnapshot {
   return JSON.parse(JSON.stringify(base)) as OntologyVersionSnapshot;

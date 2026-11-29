@@ -9,7 +9,7 @@ import type {
   MicroRecoveryCase,
   OwnerYieldStoryDigest,
   RoadmapAllocation,
-} from '../../shared/delightTypes.js';
+} from '../../shared/delightTypes.ts';
 
 const DISTRESS_OR_CRISIS_PATTERNS: Array<{ label: string; regex: RegExp }> = [
   { label: 'bereavement_or_loss', regex: /\b(bereavement|funeral|passed away|death in the family|died)\b/i },

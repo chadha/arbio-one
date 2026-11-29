@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import type { AlignmentDecision, SourceDocumentKind } from '../../shared/ontologyTypes.js';
-import { runGoldenOntologyEvaluationSuite } from './goldenEval.js';
-import { ontologyFactory, PipelineContractError } from './pipelineOrchestrator.js';
+import type { AlignmentDecision, SourceDocumentKind } from '../../shared/ontologyTypes.ts';
+import { runGoldenOntologyEvaluationSuite } from './goldenEval.ts';
+import { ontologyFactory, PipelineContractError } from './pipelineOrchestrator.ts';
 
 export const ontologyRouter = Router();
 

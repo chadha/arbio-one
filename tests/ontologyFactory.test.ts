@@ -4,7 +4,7 @@ import {
   ARBIO_DOMAIN_MODULES,
   createInitialCanonicalSnapshot,
   PRESET_BUSINESS_DOCUMENTS,
-} from '../server/ontology/canonicalOntology.js';
+} from '../server/ontology/canonicalOntology.ts';
 import {
   computeSemanticDiff,
   evaluateGateG1,
@@ -14,8 +14,8 @@ import {
   evaluateGateG7,
   evaluateGateG8,
   evaluateGateG9,
-} from '../server/ontology/formalizerAndValidators.js';
-import { runGoldenOntologyEvaluationSuite } from '../server/ontology/goldenEval.js';
+} from '../server/ontology/formalizerAndValidators.ts';
+import { runGoldenOntologyEvaluationSuite } from '../server/ontology/goldenEval.ts';
 import {
   assertUpstreamStageValidated,
   OntologyFactoryOrchestrator,
@@ -23,9 +23,9 @@ import {
   PipelineContractError,
   runStage1SourceIngestion,
   runStage2KnowledgeExtraction,
-} from '../server/ontology/pipelineOrchestrator.js';
-import { ONTOLOGY_PRINCIPLES_REPOSITORY } from '../server/ontology/principlesRepository.js';
-import { createInitialRuntimeConsumers } from '../server/ontology/runtimeSync.js';
+} from '../server/ontology/pipelineOrchestrator.ts';
+import { ONTOLOGY_PRINCIPLES_REPOSITORY } from '../server/ontology/principlesRepository.ts';
+import { createInitialRuntimeConsumers } from '../server/ontology/runtimeSync.ts';
 
 test('Canonical v1.0.0 covers all 13 Arbio domain modules, Role-Agent separation, and valid OWL/SHACL/SPARQL artifacts', () => {
   const snap = createInitialCanonicalSnapshot();

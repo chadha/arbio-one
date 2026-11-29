@@ -5,7 +5,7 @@ import type {
   Property,
   Reservation,
   Technician,
-} from '../../shared/types.js';
+} from '../../shared/types.ts';
 
 const AUTO_APPROVE_BUDGET_LIMIT_EUR = 150;
 

@@ -15,7 +15,7 @@ import type {
   SemanticDiffReport,
   ValidationGateResult,
   ValidationIssue,
-} from '../../shared/ontologyTypes.js';
+} from '../../shared/ontologyTypes.ts';
 
 function escapeTurtleString(value: string): string {
   return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');

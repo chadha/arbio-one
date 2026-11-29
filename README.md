@@ -37,6 +37,15 @@ Arbio One combines two operating pillars—**Anticipate** before the guest write
 | **Delight** *(Priority 2)* | Recover emotional trust after resolution | Once Basic issues close, queues a human-approved `RecoveryGesture` (e.g., complimentary 13:00 late checkout) weighted by the Peak-End rule. | Peak-End Delight Score (`0–10`) |
 | **Earn** *(Priority 3)* | Monetize only healthy stays | `Fix → Delight → Earn` middleware (`useUnifiedInbox.ts` + `POL-FDE-01`) blocks paid offers whenever any Basic incident is open. | Net Stay Value (`netStayValueEur`) & protected revenue (`revenueProtectedEur`) |
 
+### The feedback mechanism
+
+![Arbio One — The Guest Experience & Revenue Flywheel](docs/diagrams/flywheel.png)
+
+- **Earn** generates revenue, satisfaction, and operational outcome signals.
+- Those signals become **organizational memory**.
+- The **ontology** connects outcomes to guest expectations, properties, incidents, and policies.
+- **Anticipate** uses this intelligence to prevent the next problem.
+
 ![Arbio One Service Blueprint](docs/diagrams/service-blueprint.svg)
 <sub>Animated 16:9 motion version: [`docs/diagrams/service-blueprint.html`](./docs/diagrams/service-blueprint.html) · Slide PNG: [`docs/diagrams/service-blueprint.png`](./docs/diagrams/service-blueprint.png)</sub>
 

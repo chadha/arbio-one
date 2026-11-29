@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import type { DelightSeason } from '../../shared/delightTypes.js';
-import { attachAuthContext } from '../middleware/rbacAndIdempotency.js';
-import { productDelightService } from './delightService.js';
+import type { DelightSeason } from '../../shared/delightTypes.ts';
+import { attachAuthContext } from '../middleware/rbacAndIdempotency.ts';
+import { productDelightService } from './delightService.ts';
 
 export const delightRouter = Router();
 delightRouter.use(attachAuthContext);

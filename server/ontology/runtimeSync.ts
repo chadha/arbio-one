@@ -5,7 +5,7 @@ import type {
   OutcomeFeedbackSignal,
   RuntimeAgentQueryResult,
   RuntimeSyncContractStatus,
-} from '../../shared/ontologyTypes.js';
+} from '../../shared/ontologyTypes.ts';
 
 export interface OntologyRuntimeSyncPayload {
   contractVersion: string;

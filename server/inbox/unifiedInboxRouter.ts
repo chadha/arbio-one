@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import type { InboxChannel } from '../../shared/inboxTypes.js';
-import { FixDelightEarnViolationError } from './fixDelightEarnPolicy.js';
-import { unifiedInboxService } from './unifiedInboxService.js';
+import type { InboxChannel } from '../../shared/inboxTypes.ts';
+import { FixDelightEarnViolationError } from './fixDelightEarnPolicy.ts';
+import { unifiedInboxService } from './unifiedInboxService.ts';
 
 export const unifiedInboxRouter = Router();
 

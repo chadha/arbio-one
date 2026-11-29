@@ -18,10 +18,10 @@ import type {
   ResolutionProposal,
   RootCauseReport,
   StructuredComplaintIntake,
-} from '../../shared/conflictTypes.js';
-import { memoryService } from '../../services/MemoryService.js';
-import { opsStore } from '../store.js';
-import type { ConflictBusinessDataset } from './conflictSeed.js';
+} from '../../shared/conflictTypes.ts';
+import { memoryService } from '../../services/MemoryService.ts';
+import { opsStore } from '../store.ts';
+import type { ConflictBusinessDataset } from './conflictSeed.ts';
 
 function isAccessOrLockoutMessage(text: string): boolean {
   return /\b(locked out|lost (my )?key|keybox|lockbox|smart lock|pin code|access code|can'?t get in|locksmith)\b/i.test(

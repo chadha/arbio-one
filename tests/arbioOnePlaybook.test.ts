@@ -5,8 +5,8 @@ import {
   AUTONOMY_LEVEL_SPECS,
   computeArbioOneScorecard,
   simulatePlaybookScenario,
-} from '../server/playbook/arbioOnePlaybook.js';
-import type { ScenarioSimulationResult } from '../shared/playbookTypes.js';
+} from '../server/playbook/arbioOnePlaybook.ts';
+import type { ScenarioSimulationResult } from '../shared/playbookTypes.ts';
 
 test('Arbio One Playbook defines 20 complete scenarios (10 Guest + 10 Owner) across L1-L4', () => {
   assert.equal(ARBIO_ONE_SCENARIOS.length, 20);

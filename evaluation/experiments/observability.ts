@@ -1,5 +1,5 @@
-import type { ScenarioEvalResult } from '../../shared/evaluationTypes.js';
-import { isValidExternalHttpUrl } from '../../server/services/partners.js';
+import type { ScenarioEvalResult } from '../../shared/evaluationTypes.ts';
+import { isValidExternalHttpUrl } from '../../server/services/partners.ts';
 
 export interface ObservabilityConfigStatus {
   langfuseConfigured: boolean;

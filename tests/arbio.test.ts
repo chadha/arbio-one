@@ -11,15 +11,15 @@ import {
   runPreventionIntelligenceAgent,
   runTechnicianSupportAgent,
   runVerificationAgent,
-} from '../server/agents/agentPipeline.js';
-import { v1Router } from '../server/routes/v1Router.js';
-import { opsStore } from '../server/store.js';
+} from '../server/agents/agentPipeline.ts';
+import { v1Router } from '../server/routes/v1Router.ts';
+import { opsStore } from '../server/store.ts';
 import {
   ALLOWED_LIFECYCLE_TRANSITIONS,
   assertValidLifecycleTransition,
   LifecycleTransitionError,
   RESOLUTION_LIFECYCLE_STATES,
-} from '../server/workflow/lifecycleMachine.js';
+} from '../server/workflow/lifecycleMachine.ts';
 
 let server: http.Server;
 let baseUrl = '';

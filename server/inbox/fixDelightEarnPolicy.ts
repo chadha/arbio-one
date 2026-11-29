@@ -3,7 +3,7 @@ import type {
   FixDelightEarnPhase,
   MessageLane,
   UnifiedStayRecord,
-} from '../../shared/inboxTypes.js';
+} from '../../shared/inboxTypes.ts';
 
 export const MIN_DELIGHT_SCORE_FOR_EARN = 7.5;
 export const MIN_BASIC_HEATING_TEMP_C = 18.0;

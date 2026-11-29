@@ -19,7 +19,7 @@ import type {
   OrganizationalMemoryItem,
   PipelineRunTrace,
   TwilioConfigStatus,
-} from '../../shared/livePipelineTypes.js';
+} from '../../shared/livePipelineTypes.ts';
 
 const DATA_FILE_PATH = path.resolve(process.cwd(), '.data', 'arbio-live-demo.json');
 

@@ -5,13 +5,13 @@ import type {
   OperationalGraphSnapshot,
   Property,
   TribalMemoryCard,
-} from '../shared/types.js';
+} from '../shared/types.ts';
 import {
   isValidExternalHttpUrl,
   markProviderCallError,
   markProviderCallSuccess,
   sanitizeRemoteError,
-} from '../server/services/partners.js';
+} from '../server/services/partners.ts';
 
 const COGNEE_PROVIDER_LABEL = 'Operational Graph (Cognee / ORG)';
 const DEFAULT_COGNEE_DATASET = 'arbio_berlin_ops';

@@ -26,17 +26,17 @@ import type {
   SourceDocumentKind,
   StageExecutionRecord,
   ValidationGateResult,
-} from '../../shared/ontologyTypes.js';
+} from '../../shared/ontologyTypes.ts';
 import {
   createInitialCanonicalSnapshot,
   PRESET_BUSINESS_DOCUMENTS,
   SEED_CANONICAL_SOURCE,
-} from './canonicalOntology.js';
+} from './canonicalOntology.ts';
 import {
   applyGuestDelightOntologyExtension,
   GUEST_DELIGHT_MODULE_NAME,
   GUEST_EXPERIENCE_DELIGHT_PRESET,
-} from './guestDelightOntologyModule.js';
+} from './guestDelightOntologyModule.ts';
 import {
   buildFormalizedArtifacts,
   computeSemanticDiff,
@@ -49,13 +49,13 @@ import {
   evaluateGateG7,
   evaluateGateG8,
   evaluateGateG9,
-} from './formalizerAndValidators.js';
-import { ONTOLOGY_PRINCIPLES_REPOSITORY } from './principlesRepository.js';
+} from './formalizerAndValidators.ts';
+import { ONTOLOGY_PRINCIPLES_REPOSITORY } from './principlesRepository.ts';
 import {
   createInitialRuntimeConsumers,
   executeOntologyGroundedAgentQuery,
   syncToCogneeAdapter,
-} from './runtimeSync.js';
+} from './runtimeSync.ts';
 
 export const PIPELINE_STAGES: Array<{
   number: number;

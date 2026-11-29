@@ -8,7 +8,7 @@ import type {
   OwlObjectPropertyDefinition,
   ShaclNodeShapeDefinition,
   SkosConcept,
-} from '../../shared/ontologyTypes.js';
+} from '../../shared/ontologyTypes.ts';
 
 export const GUEST_DELIGHT_MODULE_NAME = 'Guest Experience & Delight';
 

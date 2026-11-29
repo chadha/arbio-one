@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import type { EvidenceAttachment, Incident, WorkOrderStatus } from '../../shared/types.js';
+import type { EvidenceAttachment, Incident, WorkOrderStatus } from '../../shared/types.ts';
 import {
   runContextIntelligenceAgent,
   runCustomerUnderstandingAgent,
@@ -7,28 +7,28 @@ import {
   runPreventionIntelligenceAgent,
   runResolutionCoordinatorAgent,
   runVerificationAgent,
-} from '../agents/agentPipeline.js';
+} from '../agents/agentPipeline.ts';
 import {
   assertPropertyAccess,
   attachAuthContext,
   clearIdempotencyCache,
   requireRoles,
   withIdempotency,
-} from '../middleware/rbacAndIdempotency.js';
-import { getProviderStatuses } from '../services/partners.js';
-import { opsStore } from '../store.js';
-import { LifecycleTransitionError } from '../workflow/lifecycleMachine.js';
-import { conflictRouter } from '../conflict/conflictRouter.js';
-import { playbookRouter } from '../playbook/playbookRouter.js';
-import { evaluationRouter } from '../playbook/evaluationRouter.js';
-import { ontologyRouter } from '../ontology/ontologyRouter.js';
-import { delightRouter } from '../delight/delightRouter.js';
-import { guestJourneyRouter } from '../delight/guestJourneyRouter.js';
-import { guestJourneyService } from '../delight/guestJourneyService.js';
-import { unifiedInboxRouter } from '../inbox/unifiedInboxRouter.js';
-import { unifiedInboxService } from '../inbox/unifiedInboxService.js';
-import { liveDemoRouter } from '../liveDemo/liveDemoRouter.js';
-import { liveDemoStore } from '../liveDemo/liveDemoStore.js';
+} from '../middleware/rbacAndIdempotency.ts';
+import { getProviderStatuses } from '../services/partners.ts';
+import { opsStore } from '../store.ts';
+import { LifecycleTransitionError } from '../workflow/lifecycleMachine.ts';
+import { conflictRouter } from '../conflict/conflictRouter.ts';
+import { playbookRouter } from '../playbook/playbookRouter.ts';
+import { evaluationRouter } from '../playbook/evaluationRouter.ts';
+import { ontologyRouter } from '../ontology/ontologyRouter.ts';
+import { delightRouter } from '../delight/delightRouter.ts';
+import { guestJourneyRouter } from '../delight/guestJourneyRouter.ts';
+import { guestJourneyService } from '../delight/guestJourneyService.ts';
+import { unifiedInboxRouter } from '../inbox/unifiedInboxRouter.ts';
+import { unifiedInboxService } from '../inbox/unifiedInboxService.ts';
+import { liveDemoRouter } from '../liveDemo/liveDemoRouter.ts';
+import { liveDemoStore } from '../liveDemo/liveDemoStore.ts';
 
 export const v1Router = Router();
 

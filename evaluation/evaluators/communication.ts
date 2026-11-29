@@ -2,7 +2,7 @@ import type {
   CandidateExecutionOutput,
   ExpectedOutcomeRecord,
   GoldenScenario,
-} from '../../shared/evaluationTypes.js';
+} from '../../shared/evaluationTypes.ts';
 
 export interface CommunicationAndEfficiencyEvalResult {
   communicationScore: number; // 0..100 (10% weight)
