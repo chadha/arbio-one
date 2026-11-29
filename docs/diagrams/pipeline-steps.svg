@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Arbio One 8-Stage Ontology Pipeline">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Manrope:wght@400;500;600;700&amp;display=swap');
+      .title { font-family: 'Fraunces', 'Noto Serif', 'DejaVu Serif', Georgia, serif; }
+      .sans { font-family: 'Manrope', 'Noto Sans', 'DejaVu Sans', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; }
+    </style>
+    <marker id="rail-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#B08D57"/>
+    </marker>
+  </defs>
+
+  <!-- Ivory Background -->
+  <rect width="1600" height="900" fill="#F7F4EF"/>
+
+  <!-- Editorial Header -->
+  <text x="72" y="68" class="mono" font-size="13" font-weight="600" letter-spacing="2.2" fill="#B08D57">ARBIO ONE · 8-STAGE ONTOLOGY PIPELINE</text>
+  <text x="72" y="114" class="title" font-size="38" font-weight="400" fill="#1C1B19">Every message, eight verifiable steps</text>
+  <text x="1528" y="108" text-anchor="end" class="mono" font-size="12.5" fill="#7A756D">PLAIN VERBS (STORY) · TECHNICAL STAGES (ENGINEER)</text>
+  <line x1="72" y1="140" x2="1528" y2="140" stroke="#1C1B19" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- Top Row Rail (01 -> 02 -> 03 -> 04) -->
+  <line x1="238" y1="220" x2="1360" y2="220" stroke="#B08D57" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="406" y1="220" x2="438" y2="220" stroke="#B08D57" stroke-width="2" marker-end="url(#rail-arrow)"/>
+  <line x1="780" y1="220" x2="812" y2="220" stroke="#B08D57" stroke-width="2" marker-end="url(#rail-arrow)"/>
+  <line x1="1154" y1="220" x2="1186" y2="220" stroke="#B08D57" stroke-width="2" marker-end="url(#rail-arrow)"/>
+
+  <!-- Serpentine Step-Down Connector (04 -> 05) -->
+  <path d="M 1528 320 L 1554 320 C 1564 320, 1564 330, 1564 340 L 1564 470 C 1564 480, 1554 484, 1544 484 L 56 484 C 46 484, 38 492, 38 502 L 38 560 C 38 570, 46 576, 56 576 L 64 576" fill="none" stroke="#B08D57" stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#rail-arrow)"/>
+
+  <!-- Bottom Row Rail (05 -> 06 -> 07 -> 08) -->
+  <line x1="238" y1="544" x2="1360" y2="544" stroke="#B08D57" stroke-opacity="0.45" stroke-width="2"/>
+  <line x1="406" y1="544" x2="438" y2="544" stroke="#B08D57" stroke-width="2" marker-end="url(#rail-arrow)"/>
+  <line x1="780" y1="544" x2="812" y2="544" stroke="#B08D57" stroke-width="2" marker-end="url(#rail-arrow)"/>
+  <line x1="1154" y1="544" x2="1186" y2="544" stroke="#B08D57" stroke-width="2" marker-end="url(#rail-arrow)"/>
+
+  <!-- ROW 1 CARDS (y=186, h=266, w=334) -->
+  <!-- 01 Listen -->
+  <g>
+    <rect x="72" y="186" width="334" height="266" rx="18" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="110" cy="224" r="18" fill="#EFEAE2" stroke="#B08D57" stroke-width="1.4"/>
+    <text x="110" y="229" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#1C1B19">01</text>
+    <text x="142" y="221" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">INGEST</text>
+    <text x="142" y="241" class="mono" font-size="10.5" fill="#7A756D">WhatsApp · In-App Chat</text>
+    <text x="96" y="294" class="title" font-size="30" font-weight="400" fill="#1C1B19">Listen</text>
+    <text x="96" y="328" class="sans" font-size="14.5" fill="#7A756D">Receive message, photo, and detect</text>
+    <text x="96" y="349" class="sans" font-size="14.5" fill="#7A756D">guest language (DE / EN) instantly.</text>
+    <rect x="96" y="384" width="286" height="42" rx="10" fill="#EFEAE2"/>
+    <text x="112" y="410" class="mono" font-size="11.5" fill="#1C1B19">Guest:SophiaWeber · DE · ACK &lt; 2s</text>
+  </g>
+
+  <!-- 02 Understand -->
+  <g>
+    <rect x="446" y="186" width="334" height="266" rx="18" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="484" cy="224" r="18" fill="#EFEAE2" stroke="#B08D57" stroke-width="1.4"/>
+    <text x="484" y="229" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#1C1B19">02</text>
+    <text x="516" y="221" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">EXTRACT</text>
+    <text x="516" y="241" class="mono" font-size="10.5" fill="#7A756D">Gemini 4 LOW + Fallback</text>
+    <text x="470" y="294" class="title" font-size="30" font-weight="400" fill="#1C1B19">Understand</text>
+    <text x="470" y="328" class="sans" font-size="14.5" fill="#7A756D">Classify intent, lane, sentiment, and</text>
+    <text x="470" y="349" class="sans" font-size="14.5" fill="#7A756D">urgency into strict JSON schema.</text>
+    <rect x="470" y="384" width="286" height="42" rx="10" fill="#EFEAE2"/>
+    <text x="486" y="410" class="mono" font-size="11.5" fill="#1C1B19">lane: problem · urgency: high</text>
+  </g>
+
+  <!-- 03 Connect -->
+  <g>
+    <rect x="820" y="186" width="334" height="266" rx="18" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="858" cy="224" r="18" fill="#EFEAE2" stroke="#B08D57" stroke-width="1.4"/>
+    <text x="858" y="229" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#1C1B19">03</text>
+    <text x="890" y="221" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">GROUND · RDF</text>
+    <text x="890" y="241" class="mono" font-size="10.5" fill="#7A756D">Ontology v1.1.0 Triples</text>
+    <text x="844" y="294" class="title" font-size="30" font-weight="400" fill="#1C1B19">Connect</text>
+    <text x="844" y="328" class="sans" font-size="14.5" fill="#7A756D">Link guest, booking, apartment, asset,</text>
+    <text x="844" y="349" class="sans" font-size="14.5" fill="#7A756D">payment, and governing policy URIs.</text>
+    <rect x="844" y="384" width="286" height="42" rx="10" fill="#EFEAE2"/>
+    <text x="860" y="410" class="mono" font-size="11.5" fill="#1C1B19">BK-2026-1089 -&gt; Asset:Heating</text>
+  </g>
+
+  <!-- 04 Check -->
+  <g>
+    <rect x="1194" y="186" width="334" height="266" rx="18" fill="#FBF9F5" stroke="#B08D57" stroke-opacity="0.6" stroke-width="1.2"/>
+    <circle cx="1232" cy="224" r="18" fill="#1C1B19" stroke="#B08D57" stroke-width="1.4"/>
+    <text x="1232" y="229" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#F7F4EF">04</text>
+    <text x="1264" y="221" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">VALIDATE · SHACL</text>
+    <text x="1264" y="241" class="mono" font-size="10.5" fill="#7A756D">Closed-World Constraints</text>
+    <text x="1218" y="294" class="title" font-size="30" font-weight="400" fill="#1C1B19">Check</text>
+    <text x="1218" y="328" class="sans" font-size="14.5" fill="#7A756D">Verify booking ownership, caps (€150),</text>
+    <text x="1218" y="349" class="sans" font-size="14.5" fill="#7A756D">safety rules, and upsell pause gate.</text>
+    <rect x="1218" y="384" width="286" height="42" rx="10" fill="#EFEAE2"/>
+    <text x="1234" y="410" class="mono" font-size="11.5" fill="#B5533C">sh:PolicyFinancialCapShape</text>
+  </g>
+
+  <!-- ROW 2 CARDS (y=510, h=266, w=334) -->
+  <!-- 05 Prove -->
+  <g>
+    <rect x="72" y="510" width="334" height="266" rx="18" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="110" cy="548" r="18" fill="#EFEAE2" stroke="#B08D57" stroke-width="1.4"/>
+    <text x="110" y="553" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#1C1B19">05</text>
+    <text x="142" y="545" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">EVIDENCE · SPARQL</text>
+    <text x="142" y="565" class="mono" font-size="10.5" fill="#7A756D">Competency Queries</text>
+    <text x="96" y="618" class="title" font-size="30" font-weight="400" fill="#1C1B19">Prove</text>
+    <text x="96" y="652" class="sans" font-size="14.5" fill="#7A756D">Query live stay facts, payment captures,</text>
+    <text x="96" y="673" class="sans" font-size="14.5" fill="#7A756D">smart-lock logs, and on-call roster.</text>
+    <rect x="96" y="708" width="286" height="42" rx="10" fill="#EFEAE2"/>
+    <text x="112" y="734" class="mono" font-size="11.5" fill="#1C1B19">CQ-FIN-02 · 2x €412 (2 min apart)</text>
+  </g>
+
+  <!-- 06 Decide -->
+  <g>
+    <rect x="446" y="510" width="334" height="266" rx="18" fill="#1C1B19" stroke="#B08D57" stroke-width="1.6"/>
+    <circle cx="484" cy="548" r="18" fill="#B08D57"/>
+    <text x="484" y="553" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#1C1B19">06</text>
+    <text x="516" y="545" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">DECIDE · POLICY GATES</text>
+    <text x="516" y="565" class="mono" font-size="10.5" fill="#EFEAE2" fill-opacity="0.6">Fix -&gt; Delight -&gt; Earn</text>
+    <text x="470" y="618" class="title" font-size="30" font-weight="400" fill="#F7F4EF">Decide</text>
+    <text x="470" y="652" class="sans" font-size="14.5" fill="#EFEAE2" fill-opacity="0.8">Select grounded action, pause upsells</text>
+    <text x="470" y="673" class="sans" font-size="14.5" fill="#EFEAE2" fill-opacity="0.8">while Basic fails, route human gates.</text>
+    <rect x="470" y="708" width="286" height="42" rx="10" fill="#262421" stroke="#B08D57" stroke-opacity="0.5"/>
+    <text x="486" y="734" class="mono" font-size="11.5" fill="#B08D57">upsellsPaused · humanApproval</text>
+  </g>
+
+  <!-- 07 Help -->
+  <g>
+    <rect x="820" y="510" width="334" height="266" rx="18" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="858" cy="548" r="18" fill="#EFEAE2" stroke="#B08D57" stroke-width="1.4"/>
+    <text x="858" y="553" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#1C1B19">07</text>
+    <text x="890" y="545" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">ACT &amp; REPLY</text>
+    <text x="890" y="565" class="mono" font-size="10.5" fill="#7A756D">Single-Question Guardrail</text>
+    <text x="844" y="618" class="title" font-size="30" font-weight="400" fill="#1C1B19">Help</text>
+    <text x="844" y="652" class="sans" font-size="14.5" fill="#7A756D">Create ticket, dispatch tech or approval</text>
+    <text x="844" y="673" class="sans" font-size="14.5" fill="#7A756D">card, reply clearly in guest's language.</text>
+    <rect x="844" y="708" width="286" height="42" rx="10" fill="#EFEAE2"/>
+    <text x="860" y="734" class="mono" font-size="11.5" fill="#7A9A82">1 reply · &lt;= 1 question · SSE live</text>
+  </g>
+
+  <!-- 08 Remember -->
+  <g>
+    <rect x="1194" y="510" width="334" height="266" rx="18" fill="#EFEAE2" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>
+    <circle cx="1232" cy="548" r="18" fill="#FBF9F5" stroke="#B08D57" stroke-width="1.4"/>
+    <text x="1232" y="553" text-anchor="middle" class="mono" font-size="13" font-weight="600" fill="#1C1B19">08</text>
+    <text x="1264" y="545" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">MEMORY WRITE-BACK</text>
+    <text x="1264" y="565" class="mono" font-size="10.5" fill="#7A756D">Local ORG + Cognee Cloud</text>
+    <text x="1218" y="618" class="title" font-size="30" font-weight="400" fill="#1C1B19">Remember</text>
+    <text x="1218" y="652" class="sans" font-size="14.5" fill="#7A756D">Log root cause, vendor patterns, and</text>
+    <text x="1218" y="673" class="sans" font-size="14.5" fill="#7A756D">anticipation misses for future stays.</text>
+    <rect x="1218" y="708" width="286" height="42" rx="10" fill="#FBF9F5"/>
+    <text x="1234" y="734" class="mono" font-size="11.5" fill="#1C1B19">push 48h pre-arrival · SLA alert</text>
+  </g>
+
+  <!-- Footer -->
+  <line x1="72" y1="826" x2="1528" y2="826" stroke="#1C1B19" stroke-opacity="0.1" stroke-width="1"/>
+  <text x="72" y="858" class="mono" font-size="12" fill="#7A756D">ARBIO ONE · ONE CONVERSATION RESOLUTION ENGINE · SERVER/LIVEDEMO/ONTOLOGYPIPELINE.TS</text>
+  <text x="1528" y="858" text-anchor="end" class="mono" font-size="12" fill="#B08D57">15/15 LIVE EVAL PASSED · AVG FIRST REPLY 1MS (FALLBACK)</text>
+</svg>

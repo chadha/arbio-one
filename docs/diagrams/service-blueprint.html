@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbio One — Service Blueprint (Animated 16:9)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --ivory: #F7F4EF; --stone: #EFEAE2; --linen: #FBF9F5; --ink: #1C1B19; --muted: #7A756D; --brass: #B08D57; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background: var(--ivory); color: var(--ink);
+      font-family: 'Manrope', sans-serif; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .stage-wrap { width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; position: relative; }
+    svg { width: 100%; height: 100%; display: block; }
+    .title { font-family: 'Fraunces', serif; }
+    .sans { font-family: 'Manrope', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .col-group { opacity: 0.25; transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .col-group.visited { opacity: 0.9; }
+    .col-group.active { opacity: 1; }
+    .sent-dot { opacity: 0; transition: opacity 420ms ease; }
+    .sent-dot.shown { opacity: 1; }
+    #sentimentLine {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      transition: stroke-dashoffset 820ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .controls {
+      position: fixed; bottom: 18px; right: 22px; display: flex; gap: 8px;
+      background: rgba(251, 249, 245, 0.92); border: 1px solid rgba(28, 27, 25, 0.12);
+      border-radius: 14px; padding: 6px 10px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    }
+    body.clean .controls { opacity: 0; pointer-events: none; }
+    .controls button {
+      border: 1px solid rgba(28, 27, 25, 0.14); background: var(--ivory); color: var(--ink);
+      border-radius: 8px; padding: 5px 10px; font: inherit; cursor: pointer;
+    }
+    .controls button:hover { border-color: var(--brass); color: var(--brass); }
+    .controls .active-btn { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <svg viewBox="0 0 1600 900" role="img" aria-label="Animated Arbio One Service Blueprint">
+      <rect width="1600" height="900" fill="#F7F4EF"/>
+
+      <!-- Editorial Header -->
+      <text x="72" y="64" class="mono" font-size="13" font-weight="600" letter-spacing="2.2" fill="#B08D57">ARBIO ONE · SERVICE BLUEPRINT</text>
+      <text x="72" y="108" class="title" font-size="36" font-weight="400" fill="#1C1B19">Calm frontstage hospitality, governed ontology backstage</text>
+      <text id="phaseLabel" x="1528" y="104" text-anchor="end" class="mono" font-size="12" font-weight="600" fill="#B08D57">01 / 06 · BOOKING</text>
+      <line x1="72" y1="130" x2="1528" y2="130" stroke="#1C1B19" stroke-opacity="0.12"/>
+
+      <!-- Left Lane Headers -->
+      <text x="72" y="246" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#1C1B19">GUEST</text>
+      <text x="72" y="264" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">FRONTSTAGE</text>
+      <text x="72" y="286" class="sans" font-size="12" fill="#7A756D">What the traveler</text>
+      <text x="72" y="302" class="sans" font-size="12" fill="#7A756D">sees &amp; feels</text>
+
+      <text x="72" y="424" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#7A756D">GUEST</text>
+      <text x="72" y="442" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#7A756D">SENTIMENT</text>
+      <text x="72" y="464" class="sans" font-size="12" fill="#7A756D">Peak-End recovery</text>
+
+      <text x="72" y="586" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#1C1B19">ARBIO</text>
+      <text x="72" y="604" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#B08D57">BACKSTAGE</text>
+      <text x="72" y="626" class="sans" font-size="12" fill="#7A756D">8-stage pipeline,</text>
+      <text x="72" y="642" class="sans" font-size="12" fill="#7A756D">SHACL &amp; approvals</text>
+
+      <text x="72" y="752" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#7A756D">SUPPORT</text>
+      <text x="72" y="770" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#7A756D">BACKBONE</text>
+
+      <!-- Divider Lines -->
+      <line x1="224" y1="358" x2="1528" y2="358" stroke="#B08D57" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="6 5"/>
+      <rect x="748" y="346" width="256" height="22" rx="11" fill="#F7F4EF"/>
+      <text x="876" y="361" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#B08D57">LINE OF INTERACTION · WHATSAPP</text>
+
+      <rect x="224" y="382" width="1304" height="96" rx="14" fill="#EFEAE2" fill-opacity="0.6" stroke="#1C1B19" stroke-opacity="0.08"/>
+      <line x1="244" y1="434" x2="1508" y2="434" stroke="#1C1B19" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+
+      <line x1="224" y1="500" x2="1528" y2="500" stroke="#1C1B19" stroke-opacity="0.22"/>
+      <rect x="744" y="489" width="264" height="22" rx="11" fill="#F7F4EF"/>
+      <text x="876" y="504" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#1C1B19">LINE OF VISIBILITY · BACKSTAGE</text>
+
+      <!-- 6 Synchronized Columns (Header + Frontstage + Backstage) -->
+      <g id="col-1" class="col-group" data-name="01 / 06 · BOOKING · GROUND STAY">
+        <text x="326" y="162" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#7A756D">01 · BOOKING</text>
+        <rect x="224" y="180" width="204" height="158" rx="14" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14"/>
+        <text x="242" y="208" class="mono" font-size="10" fill="#7A9A82">ANTICIPATE</text>
+        <text x="242" y="236" class="sans" font-size="15" font-weight="600" fill="#1C1B19">Confirms Berlin</text>
+        <text x="242" y="256" class="sans" font-size="15" font-weight="600" fill="#1C1B19">Apt 108 stay</text>
+        <text x="242" y="284" class="sans" font-size="12.5" fill="#7A756D">Clear welcome &amp; verified</text>
+        <text x="242" y="302" class="sans" font-size="12.5" fill="#7A756D">booking confirmation.</text>
+        <rect x="224" y="520" width="204" height="168" rx="14" fill="#EFEAE2" stroke="#1C1B19" stroke-opacity="0.14"/>
+        <text x="242" y="548" class="mono" font-size="10" fill="#7A756D">ONTOLOGY v1.1.0</text>
+        <text x="242" y="576" class="sans" font-size="14.5" font-weight="600" fill="#1C1B19">Ground Stay Graph</text>
+        <text x="242" y="602" class="sans" font-size="12.5" fill="#7A756D">Links Guest, Reservation,</text>
+        <text x="242" y="620" class="sans" font-size="12.5" fill="#7A756D">Property &amp; Assets in RDF.</text>
+        <text x="242" y="664" class="mono" font-size="10" fill="#1C1B19">Booking:BK-2026-1089</text>
+      </g>
+
+      <g id="col-2" class="col-group" data-name="02 / 06 · PRE-ARRIVAL · PROACTIVE 48H PUSH">
+        <text x="546" y="162" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#7A756D">02 · PRE-ARRIVAL</text>
+        <rect x="444" y="180" width="204" height="158" rx="14" fill="#FBF9F5" stroke="#B08D57" stroke-opacity="0.55" stroke-width="1.2"/>
+        <text x="462" y="208" class="mono" font-size="10" fill="#B08D57">PROACTIVE · 48H</text>
+        <text x="462" y="236" class="sans" font-size="15" font-weight="600" fill="#1C1B19">Never has to ask</text>
+        <text x="462" y="256" class="sans" font-size="15" font-weight="600" fill="#1C1B19">for Wi-Fi or parking</text>
+        <text x="462" y="284" class="sans" font-size="12.5" fill="#7A756D">Bay B14, gate 4418# &amp;</text>
+        <text x="462" y="302" class="sans" font-size="12.5" fill="#7A756D">entrance photo delivered.</text>
+        <rect x="444" y="520" width="204" height="168" rx="14" fill="#EFEAE2" stroke="#1C1B19" stroke-opacity="0.14"/>
+        <text x="462" y="548" class="mono" font-size="10" fill="#7A756D">STAGE 8 MEMORY</text>
+        <text x="462" y="576" class="sans" font-size="14.5" font-weight="600" fill="#1C1B19">Proactive Schedule</text>
+        <text x="462" y="602" class="sans" font-size="12.5" fill="#7A756D">Turns past anticipation</text>
+        <text x="462" y="620" class="sans" font-size="12.5" fill="#7A756D">misses into 48h pushes.</text>
+        <text x="462" y="664" class="mono" font-size="10" fill="#1C1B19">anticipation_miss -&gt; 0</text>
+      </g>
+
+      <g id="col-3" class="col-group" data-name="03 / 06 · CHECK-IN · SMART LOCK TELEMETRY">
+        <text x="766" y="162" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#7A756D">03 · CHECK-IN</text>
+        <rect x="664" y="180" width="204" height="158" rx="14" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14"/>
+        <text x="682" y="208" class="mono" font-size="10" fill="#7A9A82">SELF CHECK-IN</text>
+        <text x="682" y="236" class="sans" font-size="15" font-weight="600" fill="#1C1B19">Arrives at 21:45</text>
+        <text x="682" y="256" class="sans" font-size="15" font-weight="600" fill="#1C1B19">without friction</text>
+        <text x="682" y="284" class="sans" font-size="12.5" fill="#7A756D">Nuki PIN works; backup</text>
+        <text x="682" y="302" class="sans" font-size="12.5" fill="#7A756D">PIN 884291# stands by.</text>
+        <rect x="664" y="520" width="204" height="168" rx="14" fill="#EFEAE2" stroke="#1C1B19" stroke-opacity="0.14"/>
+        <text x="682" y="548" class="mono" font-size="10" fill="#7A756D">ACCESS TELEMETRY</text>
+        <text x="682" y="576" class="sans" font-size="14.5" font-weight="600" fill="#1C1B19">Smart Lock + OTP</text>
+        <text x="682" y="602" class="sans" font-size="12.5" fill="#7A756D">Tracks PIN fails; Vonage</text>
+        <text x="682" y="620" class="sans" font-size="12.5" fill="#7A756D">TrustGate verifies access.</text>
+        <text x="682" y="664" class="mono" font-size="10" fill="#1C1B19">POL-LOCK-01 (3-strike)</text>
+      </g>
+
+      <g id="col-4" class="col-group" data-name="04 / 06 · STAY · HEALTHY &amp; EARN ELIGIBLE">
+        <text x="986" y="162" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#7A756D">04 · STAY</text>
+        <rect x="884" y="180" width="204" height="158" rx="14" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14"/>
+        <text x="902" y="208" class="mono" font-size="10" fill="#7A9A82">EARN ELIGIBLE</text>
+        <text x="902" y="236" class="sans" font-size="15" font-weight="600" fill="#1C1B19">Healthy stay,</text>
+        <text x="902" y="256" class="sans" font-size="15" font-weight="600" fill="#1C1B19">calm tone</text>
+        <text x="902" y="284" class="sans" font-size="12.5" fill="#7A756D">Instant grounded answers</text>
+        <text x="902" y="302" class="sans" font-size="12.5" fill="#7A756D">&amp; relevant stay upgrades.</text>
+        <rect x="884" y="520" width="204" height="168" rx="14" fill="#EFEAE2" stroke="#1C1B19" stroke-opacity="0.14"/>
+        <text x="902" y="548" class="mono" font-size="10" fill="#7A9A82">POL-FDE-01 PASS</text>
+        <text x="902" y="576" class="sans" font-size="14.5" font-weight="600" fill="#1C1B19">Fix -&gt; Delight -&gt; Earn</text>
+        <text x="902" y="602" class="sans" font-size="12.5" fill="#7A756D">All Basic shapes valid;</text>
+        <text x="902" y="620" class="sans" font-size="12.5" fill="#7A756D">allows paid offer cards.</text>
+        <text x="902" y="664" class="mono" font-size="10" fill="#7A9A82">upsellsPaused = false</text>
+      </g>
+
+      <g id="col-5" class="col-group" data-name="05 / 06 · PROBLEM &amp; FIX · UPSELLS PAUSED">
+        <text x="1206" y="162" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#B5533C">05 · PROBLEM &amp; FIX</text>
+        <rect x="1104" y="180" width="204" height="158" rx="14" fill="#FBF9F5" stroke="#B5533C" stroke-opacity="0.65" stroke-width="1.4"/>
+        <text x="1122" y="208" class="mono" font-size="10" fill="#B5533C">FIX FIRST · 22:00</text>
+        <text x="1122" y="236" class="sans" font-size="15" font-weight="600" fill="#1C1B19">"Heating is off,</text>
+        <text x="1122" y="256" class="sans" font-size="15" font-weight="600" fill="#1C1B19">it is freezing"</text>
+        <text x="1122" y="284" class="sans" font-size="12.5" fill="#7A756D">3-step Vaillant reset in</text>
+        <text x="1122" y="302" class="sans" font-size="12.5" fill="#7A756D">DE or Jonas in 35 min.</text>
+        <rect x="1104" y="520" width="204" height="168" rx="14" fill="#1C1B19" stroke="#B08D57" stroke-width="1.6"/>
+        <text x="1122" y="548" class="mono" font-size="10" fill="#B08D57">8-STAGE PIPELINE</text>
+        <text x="1122" y="576" class="sans" font-size="14.5" font-weight="600" fill="#F7F4EF">Validate &amp; Dispatch</text>
+        <text x="1122" y="602" class="sans" font-size="12.5" fill="#EFEAE2" fill-opacity="0.82">SHACL pauses all upsells;</text>
+        <text x="1122" y="620" class="sans" font-size="12.5" fill="#EFEAE2" fill-opacity="0.82">SPARQL finds SOP &amp; tech.</text>
+        <text x="1122" y="664" class="mono" font-size="10" fill="#B5533C">upsellsPaused = true</text>
+      </g>
+
+      <g id="col-6" class="col-group" data-name="06 / 06 · CHECKOUT · PEAK-END RECOVERY">
+        <text x="1426" y="162" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#B08D57">06 · CHECKOUT</text>
+        <rect x="1324" y="180" width="204" height="158" rx="14" fill="#FBF9F5" stroke="#B08D57" stroke-opacity="0.75" stroke-width="1.4"/>
+        <text x="1342" y="208" class="mono" font-size="10" fill="#B08D57">PEAK-END DELIGHT</text>
+        <text x="1342" y="236" class="sans" font-size="15" font-weight="600" fill="#1C1B19">Warm recovery +</text>
+        <text x="1342" y="256" class="sans" font-size="15" font-weight="600" fill="#1C1B19">13:00 checkout</text>
+        <text x="1342" y="284" class="sans" font-size="12.5" fill="#7A756D">Resolved in 1 thread;</text>
+        <text x="1342" y="302" class="sans" font-size="12.5" fill="#7A756D">earns trust &amp; rebooking.</text>
+        <rect x="1324" y="520" width="204" height="168" rx="14" fill="#EFEAE2" stroke="#B08D57" stroke-opacity="0.75" stroke-width="1.3"/>
+        <text x="1342" y="548" class="mono" font-size="10" fill="#B08D57">HUMAN IN THE LOOP</text>
+        <text x="1342" y="576" class="sans" font-size="14.5" font-weight="600" fill="#1C1B19">1-Tap Ops Approval</text>
+        <text x="1342" y="602" class="sans" font-size="12.5" fill="#7A756D">Operator approves €25</text>
+        <text x="1342" y="620" class="sans" font-size="12.5" fill="#7A756D">gesture or &gt;€150 refund.</text>
+        <text x="1342" y="664" class="mono" font-size="10" fill="#B08D57">RecoveryGesture -&gt; OK</text>
+      </g>
+
+      <!-- Animated Sentiment Curve + Dots -->
+      <path id="sentimentLine" d="M 326 426 C 420 424, 460 412, 546 410 C 640 408, 680 414, 766 414 C 860 414, 910 416, 986 418 C 1070 420, 1120 468, 1206 464 C 1290 460, 1340 396, 1426 396" fill="none" stroke="#B08D57" stroke-width="2.8" stroke-linecap="round"/>
+
+      <g id="dot-1" class="sent-dot"><circle cx="326" cy="426" r="5.5" fill="#7A9A82" stroke="#F7F4EF" stroke-width="2"/></g>
+      <g id="dot-2" class="sent-dot"><circle cx="546" cy="410" r="5.5" fill="#7A9A82" stroke="#F7F4EF" stroke-width="2"/></g>
+      <g id="dot-3" class="sent-dot"><circle cx="766" cy="414" r="5.5" fill="#7A9A82" stroke="#F7F4EF" stroke-width="2"/></g>
+      <g id="dot-4" class="sent-dot"><circle cx="986" cy="418" r="5.5" fill="#7A9A82" stroke="#F7F4EF" stroke-width="2"/></g>
+      <g id="dot-5" class="sent-dot">
+        <circle cx="1206" cy="464" r="7" fill="#B5533C" stroke="#F7F4EF" stroke-width="2.5"/>
+        <text x="1206" y="450" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#B5533C">DIPS AT FAILURE</text>
+      </g>
+      <g id="dot-6" class="sent-dot">
+        <circle cx="1426" cy="396" r="7.5" fill="#B08D57" stroke="#F7F4EF" stroke-width="2.5"/>
+        <text x="1426" y="418" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" fill="#B08D57">RECOVERS ABOVE START</text>
+      </g>
+
+      <!-- Support Backbone -->
+      <rect x="224" y="712" width="1304" height="86" rx="14" fill="#FBF9F5" stroke="#1C1B19" stroke-opacity="0.14"/>
+      <text x="256" y="746" class="mono" font-size="11" font-weight="600" fill="#B08D57">ONTOLOGY FACTORY</text>
+      <text x="256" y="772" class="sans" font-size="13.5" fill="#1C1B19">v1.0.0 -&gt; v1.1.0 · 9 SHACL · 14 CQs</text>
+      <line x1="564" y1="728" x2="564" y2="782" stroke="#1C1B19" stroke-opacity="0.1"/>
+      <text x="592" y="746" class="mono" font-size="11" font-weight="600" fill="#B08D57">OPERATIONS COCKPIT</text>
+      <text x="592" y="772" class="sans" font-size="13.5" fill="#1C1B19">Realtime SSE trace · 1-tap approvals</text>
+      <line x1="896" y1="728" x2="896" y2="782" stroke="#1C1B19" stroke-opacity="0.1"/>
+      <text x="924" y="746" class="mono" font-size="11" font-weight="600" fill="#B08D57">POLICY GUARDRAILS</text>
+      <text x="924" y="772" class="sans" font-size="13.5" fill="#1C1B19">POL-FIN-01 · POL-SAFE-01 · POL-FDE-01</text>
+      <line x1="1228" y1="728" x2="1228" y2="782" stroke="#1C1B19" stroke-opacity="0.1"/>
+      <text x="1256" y="746" class="mono" font-size="11" font-weight="600" fill="#7A9A82">COGNEE MEMORY</text>
+      <text x="1256" y="772" class="sans" font-size="13.5" fill="#1C1B19">Every incident feeds future stays</text>
+
+      <!-- Footer -->
+      <line x1="72" y1="828" x2="1528" y2="828" stroke="#1C1B19" stroke-opacity="0.1"/>
+      <text x="72" y="860" class="mono" font-size="12" fill="#7A756D">ARBIO ONE · PRODUCT &amp; ENGINEERING SERVICE BLUEPRINT · BIG BERLIN HACK 2026</text>
+      <text x="1528" y="860" text-anchor="end" class="mono" font-size="12" fill="#B08D57">AI IN THE BACKGROUND · HUMANS IN THE FOREGROUND</text>
+    </svg>
+  </div>
+
+  <div class="controls">
+    <button id="toggleBtn" class="active-btn">Pause (Space)</button>
+    <button id="replayBtn">Replay (R)</button>
+    <button id="cleanBtn">Clean Capture (C)</button>
+  </div>
+
+  <script>
+    const total = 6;
+    const offsets = [1200, 1180, 960, 740, 520, 260, 0];
+    let step = 1;
+    let playing = true;
+    let timer = null;
+
+    const line = document.getElementById('sentimentLine');
+    const phaseLabel = document.getElementById('phaseLabel');
+    const toggleBtn = document.getElementById('toggleBtn');
+
+    function render(s) {
+      for (let i = 1; i <= total; i++) {
+        const col = document.getElementById('col-' + i);
+        col.classList.toggle('active', i === s);
+        col.classList.toggle('visited', i < s);
+        document.getElementById('dot-' + i).classList.toggle('shown', i <= s);
+      }
+      line.style.strokeDashoffset = String(offsets[s]);
+      phaseLabel.textContent = document.getElementById('col-' + s).dataset.name;
+    }
+
+    function next() {
+      clearTimeout(timer);
+      if (!playing) return;
+      timer = setTimeout(() => {
+        step = step >= total ? 1 : step + 1;
+        render(step);
+        next();
+      }, step === total ? 2600 : 1250);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      playing = !playing;
+      toggleBtn.textContent = playing ? 'Pause (Space)' : 'Play (Space)';
+      toggleBtn.classList.toggle('active-btn', playing);
+      if (playing) next(); else clearTimeout(timer);
+    });
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      playing = true;
+      toggleBtn.textContent = 'Pause (Space)';
+      toggleBtn.classList.add('active-btn');
+      step = 1;
+      render(step);
+      next();
+    });
+    document.getElementById('cleanBtn').addEventListener('click', () => document.body.classList.toggle('clean'));
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') { e.preventDefault(); toggleBtn.click(); }
+      if (e.key.toLowerCase() === 'r') document.getElementById('replayBtn').click();
+      if (e.key.toLowerCase() === 'c') document.body.classList.toggle('clean');
+    });
+    if (new URLSearchParams(location.search).get('clean') === '1') document.body.classList.add('clean');
+
+    render(1);
+    next();
+  </script>
+</body>
+</html>

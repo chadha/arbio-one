@@ -51,6 +51,7 @@ async function startServer() {
   );
   app.use('/api/whatsapp', whatsappRouter);
   app.use('/api/v1', v1Router);
+  app.use('/diagrams', express.static(path.resolve(process.cwd(), 'docs', 'diagrams')));
 
   const getCognitiveMemoryStatus = (
     graph = opsStore.getOperationalGraph()

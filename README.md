@@ -38,6 +38,9 @@ Arbio One combines two operating pillars—**Anticipate** before the guest write
 | **Delight** *(Priority 2)* | Recover emotional trust after resolution | Once Basic issues close, queues a human-approved `RecoveryGesture` (e.g., complimentary 13:00 late checkout) weighted by the Peak-End rule. | Peak-End Delight Score (`0–10`) |
 | **Earn** *(Priority 3)* | Monetize only healthy stays | `Fix → Delight → Earn` middleware (`useUnifiedInbox.ts` + `POL-FDE-01`) blocks paid offers whenever any Basic incident is open. | Net Stay Value (`netStayValueEur`) & protected revenue (`revenueProtectedEur`) |
 
+![Arbio One Service Blueprint](docs/diagrams/service-blueprint.svg)
+<sub>Animated 16:9 motion version: [`docs/diagrams/service-blueprint.html`](./docs/diagrams/service-blueprint.html) · Slide PNG: [`docs/diagrams/service-blueprint.png`](./docs/diagrams/service-blueprint.png)</sub>
+
 ---
 
 ## Live demo (60 seconds)
@@ -70,6 +73,12 @@ One Express + TypeScript backend runs every guest channel through the same 8-sta
 
 ### System architecture
 
+![Arbio One System Architecture](docs/diagrams/architecture.svg)
+<sub>Animated 16:9 motion version: [`docs/diagrams/architecture.html`](./docs/diagrams/architecture.html) · Slide PNG: [`docs/diagrams/architecture.png`](./docs/diagrams/architecture.png)</sub>
+
+<details>
+<summary>Mermaid source (System architecture)</summary>
+
 ```mermaid
 flowchart LR
   WA["WhatsApp\n(Twilio Webhook)"] --> WH["POST /api/whatsapp/inbound\nHMAC-SHA1 + 200 ACK < 2s"]
@@ -82,9 +91,17 @@ flowchart LR
   PIPE --> MEM["Organizational Memory\nLocal ORG + Optional Cognee"]
 ```
 
+</details>
+
 ### 8-stage ontology pipeline
 
 Every message passes through eight deterministic, observable stages—shown with plain-English verbs in **Story** view and technical artifacts in **Engineer** view.
+
+![Arbio One 8-Stage Ontology Pipeline](docs/diagrams/pipeline-steps.svg)
+<sub>Animated 16:9 motion version for video recording: [`docs/diagrams/pipeline-steps.html`](./docs/diagrams/pipeline-steps.html) · Slide PNG: [`docs/diagrams/pipeline-steps.png`](./docs/diagrams/pipeline-steps.png)</sub>
+
+<details>
+<summary>Mermaid source (8-stage pipeline)</summary>
 
 ```mermaid
 flowchart LR
@@ -96,6 +113,8 @@ flowchart LR
   S6 --> S7["7. Help\nACT & REPLY"]
   S7 --> S8["8. Remember\nMEMORY WRITE-BACK"]
 ```
+
+</details>
 
 ### Worked example: `"I was charged twice for my booking"`
 

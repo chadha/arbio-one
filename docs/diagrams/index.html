@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arbio One — Presentation Diagrams Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F7F4EF; color: #1C1B19; font-family: 'Manrope', sans-serif;
+      padding: 48px 32px; max-width: 1200px; margin: 0 auto;
+    }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.14em; color: #B08D57; font-weight: 600; }
+    h1 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 40px; margin: 10px 0 12px; }
+    p.lead { color: #7A756D; font-size: 17px; margin-bottom: 36px; max-width: 720px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .card {
+      background: #FBF9F5; border: 1px solid rgba(28, 27, 25, 0.1); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid rgba(28, 27, 25, 0.08); }
+    .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #B08D57; letter-spacing: 0.1em; font-weight: 600; }
+    h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: 24px; }
+    .desc { font-size: 14px; color: #7A756D; line-height: 1.5; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    a {
+      text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(28, 27, 25, 0.14); color: #1C1B19;
+    }
+    a.primary { background: #1C1B19; color: #F7F4EF; border-color: #1C1B19; }
+    a:hover { border-color: #B08D57; }
+  </style>
+</head>
+<body>
+  <div class="eyebrow">ARBIO ONE · BIG BERLIN HACK 2026</div>
+  <h1>README &amp; Video Presentation Diagrams</h1>
+  <p class="lead">Open any animated 16:9 diagram below to screen-record for your 3-minute pitch video. Press <strong>C</strong> (or append <code>?clean=1</code>) to hide controls, <strong>Space</strong> to pause, and <strong>R</strong> to replay.</p>
+
+  <div class="grid">
+    <article class="card">
+      <img src="./architecture.png" alt="System Architecture" />
+      <div class="body">
+        <div class="tag">ENGINEERING · SYSTEM ARCHITECTURE</div>
+        <h2>One pipeline for every channel</h2>
+        <p class="desc">Animated brass pulses flowing from WhatsApp &amp; In-App Chat through the 8-stage pipeline into Realtime Cockpit and Cognee Memory.</p>
+        <div class="links">
+          <a class="primary" href="./architecture.html">Open Motion (16:9)</a>
+          <a href="./architecture.svg">SVG</a>
+          <a href="./architecture.png" download>PNG (1920×1080)</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="./pipeline-steps.png" alt="8-Stage Ontology Pipeline" />
+      <div class="body">
+        <div class="tag">ENGINEERING · STEP ANIMATION</div>
+        <h2>8-Stage Ontology Pipeline</h2>
+        <p class="desc">Sequential brass illumination from 01 Listen through 08 Remember—designed to record live during the demo walkthrough.</p>
+        <div class="links">
+          <a class="primary" href="./pipeline-steps.html">Open Motion (16:9)</a>
+          <a href="./pipeline-steps.svg">SVG</a>
+          <a href="./pipeline-steps.png" download>PNG (1920×1080)</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="./service-blueprint.png" alt="Service Blueprint" />
+      <div class="body">
+        <div class="tag">BUSINESS + ENGINEERING · BLUEPRINT</div>
+        <h2>Frontstage calm, backstage control</h2>
+        <p class="desc">Animated 6-stage guest journey with the Peak-End sentiment curve dipping at heating failure and recovering above baseline.</p>
+        <div class="links">
+          <a class="primary" href="./service-blueprint.html">Open Motion (16:9)</a>
+          <a href="./service-blueprint.svg">SVG</a>
+          <a href="./service-blueprint.png" download>PNG (1920×1080)</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
