@@ -33,12 +33,43 @@
     }
     a.primary { background: #1C1B19; color: #F7F4EF; border-color: #1C1B19; }
     a:hover { border-color: #B08D57; }
+    .video-hero {
+      background: #FBF9F5; border: 1px solid rgba(28, 27, 25, 0.12); border-radius: 20px;
+      overflow: hidden; margin-bottom: 36px;
+    }
+    .video-hero video {
+      width: 100%; display: block; aspect-ratio: 16 / 9; background: #1C1B19;
+      border-bottom: 1px solid rgba(28, 27, 25, 0.08);
+    }
+    .video-meta {
+      padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 16px;
+    }
+    .video-meta-text { max-width: 700px; }
+    .video-meta-text h2 { margin: 6px 0; }
   </style>
 </head>
 <body>
   <div class="eyebrow">ARBIO ONE · BIG BERLIN HACK 2026</div>
-  <h1>README &amp; Video Presentation Diagrams</h1>
-  <p class="lead">Open any animated 16:9 diagram below to screen-record for your 3-minute pitch video. Press <strong>C</strong> (or append <code>?clean=1</code>) to hide controls, <strong>Space</strong> to pause, and <strong>R</strong> to replay.</p>
+  <h1>Demo Video &amp; Presentation Diagrams</h1>
+  <p class="lead">Watch or download the 1:30 live-recorded walkthrough of Arbio One below, or open any animated 16:9 diagram to record custom takes. Press <strong>C</strong> (or append <code>?clean=1</code>) to hide diagram controls, <strong>Space</strong> to pause, and <strong>R</strong> to replay.</p>
+
+  <section class="video-hero">
+    <video controls preload="metadata" playsinline poster="./service-blueprint.png">
+      <source src="./arbio-one-demo-90s.mp4" type="video/mp4" />
+    </video>
+    <div class="video-meta">
+      <div class="video-meta-text">
+        <div class="tag">LIVE RECORDING · 1:30 · 1920×1080 · 30FPS · H.264 MP4</div>
+        <h2>Arbio One — 90-Second Product Demo</h2>
+        <p class="desc">Recorded directly from the live application: Service Blueprint → German Heating &amp; €412 Double-Charge Concierge → Operations Cockpit (Story Watch Face &amp; Engineer Sapphire Caseback) → 8-Stage Pipeline → Ontology Factory → 15/15 Evaluation Lab → Portfolio Command Center.</p>
+      </div>
+      <div class="links">
+        <a class="primary" href="./arbio-one-demo-90s.mp4" download="arbio-one-demo-90s.mp4">Download MP4 (1:30 · 1080p)</a>
+        <a href="./arbio-one-demo-90s.mp4" target="_blank" rel="noopener">Open Raw Video</a>
+      </div>
+    </div>
+  </section>
 
   <div class="grid">
     <article class="card">
