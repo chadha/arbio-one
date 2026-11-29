@@ -48,11 +48,16 @@ async function startServer() {
       },
     })
   );
+  const distDir = path.resolve(process.cwd(), 'dist');
+  const isProd =
+    process.env.NODE_ENV === 'production' ||
+    (process.env.NODE_ENV !== 'development' && fs.existsSync(path.join(distDir, 'index.html')));
+
   app.get('/api/health', (_req, res) => {
     res.json({
       status: 'ok',
       service: 'arbio-one',
-      mode: process.env.NODE_ENV === 'production' || Boolean(process.env.K_SERVICE) ? 'production' : 'development',
+      mode: isProd ? 'production' : 'development',
       timestamp: new Date().toISOString(),
     });
   });
@@ -1398,10 +1403,6 @@ async function startServer() {
       res.status(400).json({ error: msg });
     }
   });
-
-  const isProd =
-    process.env.NODE_ENV === 'production' || Boolean(process.env.K_SERVICE);
-  const distDir = path.resolve(process.cwd(), 'dist');
 
   if (!isProd) {
     const { createServer: createViteServer } = await import('vite');
