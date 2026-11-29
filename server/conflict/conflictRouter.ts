@@ -28,7 +28,6 @@ import {
 import { conflictRealtimeHub } from './realtimeHub.js';
 import { conflictStore } from './conflictStore.js';
 import { TicketStateTransitionError } from './ticketStateMachine.js';
-import { trustGateService } from '../trustgate/trustgateService.js';
 
 export const conflictRouter = Router();
 conflictRouter.use(attachAuthContext);
@@ -83,7 +82,6 @@ conflictRouter.get('/conflicts/context', (_req, res) => {
       guestLockout: GUEST_LOCKOUT_DEMO_PROMPT,
       guestLocksmith: GUEST_LOCKSMITH_DEMO_PROMPT,
     },
-    trustGateProvider: trustGateService.getProviderStatus(),
     analytics: conflictStore.getAnalytics(),
     learningRecords: conflictStore.learningRecords,
     relatedIncidents: conflictStore.getRelatedIncidents(),
@@ -93,7 +91,6 @@ conflictRouter.get('/conflicts/context', (_req, res) => {
 conflictRouter.post('/conflicts/reset', requireRoles('ops_agent', 'admin'), (_req, res) => {
   clearIdempotencyCache();
   conflictStore.resetToSeed();
-  trustGateService.resetAll();
   const analytics = conflictStore.getAnalytics();
   conflictRealtimeHub.broadcast({
     type: 'conflict:reset',
@@ -256,7 +253,7 @@ conflictRouter.post('/tickets', withIdempotency, async (req, res) => {
     if (resolved.apartment && resolved.booking) {
       ticket.subject =
         intake.category === 'guest_access_lockout'
-          ? `${resolved.apartment.name} (${resolved.booking.id}) — Guest Lockout & TrustGate Verification`
+          ? `${resolved.apartment.name} (${resolved.booking.id}) — Guest Lockout & Access Recovery`
           : `${resolved.apartment.name} (${resolved.booking.id}) — ${
               customer.type === 'owner'
                 ? '4-Day Unavailability & Missed Cleaning'
@@ -273,59 +270,6 @@ conflictRouter.post('/tickets', withIdempotency, async (req, res) => {
       summary: `Resolved ${resolved.entityGraph.length} entity links: ${customer.name} → ${resolved.apartment?.name ?? 'Unit'} → ${resolved.booking?.id ?? 'Booking'} → ${resolved.cleaningTask?.id ?? 'Task'} → ${resolved.provider?.name ?? 'Provider'}.`,
       durationMs: Math.max(6, Date.now() - t1),
     });
-
-    // TrustGate Branch: Guest Access Lockout / Lost Key (enhances existing conversational orchestration)
-    if (intake.category === 'guest_access_lockout' && resolved.apartment) {
-      const tgCase = trustGateService.openCase({
-        incidentId: ticket.id,
-        ticketId: ticket.id,
-        caseNumber: ticket.caseNumber,
-        guestMessage: complaint,
-        guest: customer,
-        booking: resolved.booking,
-        apartment: resolved.apartment,
-      });
-      ticket.trustGate = tgCase;
-
-      ticket.timeline.push({
-        id: `step-${Date.now()}-tg`,
-        stepNumber: ticket.timeline.length + 1,
-        agent: 'TrustGateRiskService',
-        stage: 'Identity Verification & Risk Gate Armed',
-        fromState: 'Investigating',
-        toState: 'Investigating',
-        status: 'waiting_human',
-        actor: 'RiskAssessmentService',
-        summary: `Classified "${tgCase.riskAssessment.actionLabel}" (${tgCase.riskAssessment.riskLevel.toUpperCase()} risk). Verification via Vonage Verify v2 to ${customer.phoneMasked} required before authorization.`,
-        durationMs: 6,
-        timestamp: new Date().toISOString(),
-      });
-
-      ticket.messages.push({
-        id: `cmsg-${Date.now()}-tg-intro`,
-        sender: 'agent',
-        senderName: 'Arbio TrustGate',
-        text: `${intake.customerAcknowledgment}\n\nMatched Booking: ${resolved.booking?.id ?? 'None'} · ${resolved.apartment.name} · Registered Phone: ${customer.phoneMasked}.\nRisk Classification: ${tgCase.riskAssessment.riskLevel.toUpperCase()} (${tgCase.riskAssessment.actionLabel}). Use the TrustGate Verification panel above to send a one-time code via SMS (with Voice fallback).`,
-        channel: 'chat',
-        timestamp: new Date().toISOString(),
-      });
-
-      conflictStore.tickets.unshift(ticket);
-      conflictStore.persist();
-
-      const analytics = conflictStore.getAnalytics();
-      conflictRealtimeHub.broadcast({
-        type: 'ticket:created',
-        ticketId: ticket.id,
-        ticket,
-        analytics,
-        learningRecords: conflictStore.learningRecords,
-        timestamp: new Date().toISOString(),
-      });
-
-      res.status(201).json({ ticket, analytics });
-      return;
-    }
 
     // STEP 3: Evidence Retrieval Agent
     const t2 = Date.now();

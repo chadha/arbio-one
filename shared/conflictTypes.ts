@@ -1,5 +1,3 @@
-import type { TrustGateCase } from './trustgateTypes.js';
-
 export type ConflictTicketState =
   | 'Submitted'
   | 'Investigating'
@@ -328,7 +326,6 @@ export interface ConflictTicket {
   executions: ExecutionActionReceipt[];
   notifications: CustomerNotification[];
   learningRecord?: LearningRecord;
-  trustGate?: TrustGateCase;
   messages: TicketChatMessage[];
   timeline: AgentTimelineStep[];
   createdAt: string;

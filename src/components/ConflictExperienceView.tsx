@@ -16,7 +16,6 @@ import type {
 } from '../../shared/conflictTypes';
 import type { ConflictContextPayload } from '../hooks/useConflictEngine';
 import { GuestJourneyView } from './GuestJourneyView';
-import { TrustGateTimelinePanel } from './TrustGateTimelinePanel';
 
 interface ConflictExperienceViewProps {
  context: ConflictContextPayload | null;
@@ -34,21 +33,6 @@ interface ConflictExperienceViewProps {
  }) => Promise<ConflictTicket | null>;
  onSendFollowUp: (ticketId: string, message: string, channel?: 'chat' | 'voice') => Promise<void>;
  onOpenOperationsCockpit: (ticketId?: string) => void;
- onInitiateTrustGate?: (incidentId: string) => Promise<{
- duplicateReused?: boolean;
- serviceUnavailable?: boolean;
- errorMessage?: string;
- sandboxTestOtpHint?: string;
- } | null>;
- onTriggerVoiceFallback?: (challengeId: string) => Promise<void>;
- onCheckTrustGateOtp?: (params: {
- challengeId: string;
- code: string;
- guestId: string;
- bookingId: string;
- incidentId: string;
- sessionId: string;
- }) => Promise<{ verified: boolean; message: string } | null>;
  prefillDraft?: { engine: 'guest' | 'owner'; message: string; nonce: number } | null;
 }
 
@@ -102,9 +86,6 @@ export function ConflictExperienceView({
  onSubmitComplaint,
  onSendFollowUp,
  onOpenOperationsCockpit,
- onInitiateTrustGate,
- onTriggerVoiceFallback,
- onCheckTrustGateOtp,
  prefillDraft,
 }: ConflictExperienceViewProps) {
  const [experienceSubView, setExperienceSubView] = useState<'resolution' | 'guest_journey'>('resolution');
@@ -596,19 +577,6 @@ export function ConflictExperienceView({
  </div>
  )}
  </section>
- )}
-
- {/* Arbio × Vonage TrustGate Timeline & Identity Verification */}
- {selectedTicket?.trustGate && (
- <TrustGateTimelinePanel
- trustGate={selectedTicket.trustGate}
- mode="guest"
- isMutating={isMutating}
- onInitiateVerification={onInitiateTrustGate}
- onTriggerVoiceFallback={onTriggerVoiceFallback}
- onCheckOtp={onCheckTrustGateOtp}
- onOpenOperationsCockpit={() => onOpenOperationsCockpit(selectedTicket.id)}
- />
  )}
 
  {/* Conversational Chat & Voice Composer */}

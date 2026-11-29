@@ -1022,7 +1022,7 @@ function AppShell() {
               disputeFallbackSlot={
                 conflictEngine.isLoading ? (
                   <div className="max-w-md mx-auto py-16 text-center text-base text-ink/60">
-                    Loading Arbio TrustGate &amp; Dispute Engine...
+                    Loading Arbio Dispute &amp; Resolution Engine...
                   </div>
                 ) : (
                   <ConflictExperienceView
@@ -1035,9 +1035,6 @@ function AppShell() {
                     onSubmitComplaint={conflictEngine.submitComplaint}
                     onSendFollowUp={conflictEngine.sendFollowUpMessage}
                     onOpenOperationsCockpit={(id) => navigateRoleTab('team', { ticketId: id })}
-                    onInitiateTrustGate={conflictEngine.initiateTrustGateVerification}
-                    onTriggerVoiceFallback={conflictEngine.triggerTrustGateVoiceFallback}
-                    onCheckTrustGateOtp={conflictEngine.checkTrustGateOtp}
                     prefillDraft={experiencePrefill}
                   />
                 )
@@ -1072,11 +1069,6 @@ function AppShell() {
                     onRejectOrRequestEvidence={conflictEngine.rejectOrRequestEvidence}
                     onExecuteTicket={conflictEngine.executeTicket}
                     onOpenCustomerExperience={(id) => navigateRoleTab('guest', { ticketId: id })}
-                    onInitiateTrustGate={conflictEngine.initiateTrustGateVerification}
-                    onTriggerVoiceFallback={conflictEngine.triggerTrustGateVoiceFallback}
-                    onCheckTrustGateOtp={conflictEngine.checkTrustGateOtp}
-                    onApproveTrustGate={conflictEngine.approveTrustGateCase}
-                    onExecuteTrustGate={conflictEngine.executeTrustGateCase}
                   />
                 )
               }

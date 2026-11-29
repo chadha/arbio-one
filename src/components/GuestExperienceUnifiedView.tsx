@@ -74,7 +74,7 @@ export function GuestExperienceUnifiedView({
   onOpenLiveTrace,
   disputeFallbackSlot,
 }: GuestExperienceUnifiedViewProps) {
-  const [subView, setSubView] = useState<'phone' | 'concierge' | 'journey' | 'trustgate'>(
+  const [subView, setSubView] = useState<'phone' | 'concierge' | 'journey' | 'disputes'>(
     preferredSubView
   );
   const [channel, setChannel] = useState<InboxChannel>('whatsapp');
@@ -185,14 +185,14 @@ export function GuestExperienceUnifiedView({
           </button>
           <button
             type="button"
-            onClick={() => setSubView('trustgate')}
+            onClick={() => setSubView('disputes')}
             className={`px-4 py-2 rounded-[12px] cursor-pointer transition-colors ${
-              subView === 'trustgate'
+              subView === 'disputes'
                 ? 'bg-[#1C1B19] text-[#F7F4EF]'
                 : 'text-[#1C1B19]/65 hover:text-[#1C1B19]'
             }`}
           >
-            Key &amp; TrustGate
+            Resolution Center
           </button>
           </div>
         </div>
@@ -202,7 +202,7 @@ export function GuestExperienceUnifiedView({
         <GuestPhoneSimulatorView demo={liveDemo} onOpenLiveTrace={onOpenLiveTrace} />
       ) : subView === 'journey' ? (
         <GuestJourneyView onOpenOperationsCockpit={() => onSwitchTab('team')} />
-      ) : subView === 'trustgate' ? (
+      ) : subView === 'disputes' ? (
         <div>{disputeFallbackSlot}</div>
       ) : (
         <div className="space-y-8">

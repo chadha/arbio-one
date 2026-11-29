@@ -88,7 +88,7 @@ const FACTORY_TABS: NavTabSpec[] = [
  id: 'runtime',
  label: 'Runtime Intelligence',
  group: 'governance',
- description: 'Cognee & Qontext sync contracts and live agent proof',
+ description: 'Cognee sync contract and live agent proof',
  },
 ];
 
@@ -199,7 +199,7 @@ export function OntologyFactoryView() {
  const [stewardName, setStewardName] = useState<string>('Hannah Becker');
  const [authorityName, setAuthorityName] = useState<string>('Dr. Lukas Meyer');
  const [approvalRationale, setApprovalRationale] = useState<string>(
- 'Verified Gates G1–G8, semantic diff, SHACL shapes, and SPARQL competency questions. Approved for canonical publication and Cognee/Qontext synchronization.'
+ 'Verified Gates G1–G8, semantic diff, SHACL shapes, and SPARQL competency questions. Approved for canonical publication and Cognee synchronization.'
  );
 
  // Principles filters
@@ -379,7 +379,7 @@ export function OntologyFactoryView() {
  setState(json.state);
  setExplorerVersion(json.publishedVersion);
  setNotice(
- `Published immutable canonical ontology v${json.publishedVersion} and synchronized Cognee & Qontext contracts.`
+ `Published immutable canonical ontology v${json.publishedVersion} and synchronized Cognee contract.`
  );
  setActiveTab('runtime');
  } catch (err) {
@@ -2285,7 +2285,7 @@ export function OntologyFactoryView() {
  </h3>
  <p className="mt-1 text-xs text-ink/60">
  &ldquo;Language models generate candidates; humans make commitments.&rdquo;
- Approving mints an immutable semantic version and syncs Cognee &amp; Qontext.
+ Approving mints an immutable semantic version and syncs Cognee.
  </p>
  </div>
 
@@ -2497,7 +2497,7 @@ export function OntologyFactoryView() {
  )}
 
  {/* ================================================================= */}
- {/* 7. RUNTIME INTELLIGENCE (COGNEE / QONTEXT + LIVE AGENT PROOF) */}
+ {/* 7. RUNTIME INTELLIGENCE (COGNEE + LIVE AGENT PROOF) */}
  {/* ================================================================= */}
  {activeTab === 'runtime' && (
  <div className="space-y-6">

@@ -711,7 +711,7 @@ export interface KnowledgeRecord {
   verifiedResolution: string;
   safetyNote: string;
   provenance: string;
-  sourceEngine: 'Cognee Cloud' | 'Local ORG Mirror' | 'Qontext Fallback';
+  sourceEngine: 'Cognee Cloud' | 'Local ORG Mirror';
   syncedExternal: boolean;
   reuseCount: number;
   createdAt: string;

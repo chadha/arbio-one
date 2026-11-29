@@ -363,7 +363,7 @@ export function TeamInboxCockpitView({
                 : 'text-[#1C1B19]/65 hover:text-[#1C1B19]'
             }`}
           >
-            Disputes &amp; TrustGate
+            Disputes &amp; Approvals
           </button>
         </div>
       </div>

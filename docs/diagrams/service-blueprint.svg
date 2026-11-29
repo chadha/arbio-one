@@ -134,9 +134,9 @@
 
     <rect x="664" y="520" width="204" height="168" rx="14" fill="#EFEAE2" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>
     <text x="682" y="548" class="mono" font-size="10" fill="#7A756D">ACCESS TELEMETRY</text>
-    <text x="682" y="576" class="sans" font-size="14.5" font-weight="600" fill="#1C1B19">Smart Lock + OTP</text>
-    <text x="682" y="602" class="sans" font-size="12.5" fill="#7A756D">Tracks PIN fails; Vonage</text>
-    <text x="682" y="620" class="sans" font-size="12.5" fill="#7A756D">TrustGate verifies access.</text>
+    <text x="682" y="576" class="sans" font-size="14.5" font-weight="600" fill="#1C1B19">Smart Lock Guard</text>
+    <text x="682" y="602" class="sans" font-size="12.5" fill="#7A756D">Tracks PIN fails; issues</text>
+    <text x="682" y="620" class="sans" font-size="12.5" fill="#7A756D">backup PIN or host call.</text>
     <text x="682" y="664" class="mono" font-size="10" fill="#1C1B19">POL-LOCK-01 (3-strike)</text>
 
     <rect x="884" y="520" width="204" height="168" rx="14" fill="#EFEAE2" stroke="#1C1B19" stroke-opacity="0.14" stroke-width="1"/>

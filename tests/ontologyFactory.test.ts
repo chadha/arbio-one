@@ -215,7 +215,7 @@ test('FINAL ACCEPTANCE CRITERION E2E: Ingest SOP -> Review Alignment -> Validate
   });
   assert.equal(updatedRun.status, 'awaiting_human_approval');
 
-  // Step 3: Human Steward & Governance Authority Approve Gate G9 -> Publishes immutable v1.1.0 & syncs Cognee/Qontext
+  // Step 3: Human Steward & Governance Authority Approve Gate G9 -> Publishes immutable v1.1.0 & syncs Cognee
   const publishedRun = factory.approveAndPublishRun({
     runId: run.runId,
     stewardName: 'Hannah Becker',
@@ -233,7 +233,7 @@ test('FINAL ACCEPTANCE CRITERION E2E: Ingest SOP -> Review Alignment -> Validate
   // Immutable v1.0.0 was NEVER modified
   assert.equal(factory.getVersion('1.0.0')!.artifacts.owlTurtle, v100TurtleBefore);
 
-  // Verify Cognee & Qontext runtime sync contracts synced to v1.1.0
+  // Verify Cognee runtime sync contract synced to v1.1.0
   assert.ok(state.runtimeSyncContracts.every((s) => s.syncedOntologyVersion === '1.1.0' && s.connected));
 
   // Step 4: Re-run the exact same operational agent query -> NOW resolves using newly published v1.1.0 ontology!

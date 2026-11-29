@@ -329,18 +329,18 @@ export const ONTOLOGY_PRINCIPLES_REPOSITORY: OntologyPrinciple[] = [
   },
   {
     principle_id: 'OP-018',
-    title: 'Canonical Ontology Independence & Runtime Sync Contracts (Cognee / Qontext)',
+    title: 'Canonical Ontology Independence & Runtime Sync Contracts (Cognee)',
     description:
-      'The canonical OWL/SHACL ontology is the semantic source of truth; runtime memory and agent context engines (Cognee, Qontext) synchronize via explicit versioned adapters without coupling schema semantics to a single agent runtime.',
+      'The canonical OWL/SHACL ontology is the semantic source of truth; runtime memory engines (Cognee) synchronize via explicit versioned adapters without coupling schema semantics to a single agent runtime.',
     source_document: BOOK_SOURCE,
     chapter: 'Chapter 2 (MAP Crosswalks) & Chapter 6 (Knowledge Graph Architecture)',
     page: 'pp. 73–78, 264, 316–317',
     principle_category: 'arbio_design_decision',
     applicable_pipeline_stage: ['runtime_synchronization', 'outcome_feedback'],
     implementation_rule:
-      'Publish versioned sync payloads with SHA-256 contract hashes to CogneeSyncAdapter and QontextSyncAdapter at Stage 13; capture missing-concept and resolution feedback traces at Stage 14.',
+      'Publish versioned sync payloads with SHA-256 contract hashes to CogneeSyncAdapter at Stage 13; capture missing-concept and resolution feedback traces at Stage 14.',
     automated_validation_rule:
-      'Stage 13 verifies contract hash generation for both Cognee and Qontext adapters; Stage 14 records structured OutcomeFeedbackSignals.',
+      'Stage 13 verifies contract hash generation for the Cognee adapter; Stage 14 records structured OutcomeFeedbackSignals.',
     acceptance_criteria:
       'Operational agents query the newly published ontology version immediately after Stage 13 sync and log traceable resolution evidence.',
     associated_test_cases: ['TEST-STAGE13-SYNC', 'TEST-E2E-AGENT-PROOF'],

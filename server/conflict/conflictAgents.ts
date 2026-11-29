@@ -21,8 +21,13 @@ import type {
 } from '../../shared/conflictTypes.js';
 import { memoryService } from '../../services/MemoryService.js';
 import { opsStore } from '../store.js';
-import { isAccessOrLockoutMessage } from '../trustgate/riskAssessmentService.js';
 import type { ConflictBusinessDataset } from './conflictSeed.js';
+
+function isAccessOrLockoutMessage(text: string): boolean {
+  return /\b(locked out|lost (my )?key|keybox|lockbox|smart lock|pin code|access code|can'?t get in|locksmith)\b/i.test(
+    text
+  );
+}
 
 function getGeminiClient(): GoogleGenAI | null {
   const key = process.env.GEMINI_API_KEY?.trim();
@@ -102,7 +107,7 @@ export async function runIntakeAgent(params: {
   const clarifyingQuestions: string[] = [];
   if (isGuestLockout) {
     clarifyingQuestions.push(
-      'Please verify your identity using the one-time code sent to your booking-registered phone so Arbio TrustGate can evaluate access release.'
+      'Could you confirm your apartment code and whether the smart keypad is flashing or unresponsive so Operations can verify your booking and assist immediately?'
     );
   } else if (!aptMatch && !bookingMatch && params.customer.type === 'owner') {
     clarifyingQuestions.push(
@@ -119,7 +124,7 @@ export async function runIntakeAgent(params: {
   }
 
   let customerAcknowledgment = isGuestLockout
-    ? `I see you are locked outside, ${params.customer.name}. Before Arbio can release apartment access credentials or dispatch a locksmith, TrustGate must verify your identity via Vonage Verify using your booking-registered phone number.`
+    ? `I see you are locked outside, ${params.customer.name}. We have opened an urgent access case and are verifying your booking and smart-lock telemetry so we can restore entry or dispatch on-call support.`
     : params.customer.type === 'owner'
       ? `Thank you for raising this, ${params.customer.name}. We have opened a formal resolution case and immediately started pulling your apartment's booking, calendar availability, and cleaning provider logs so you receive a verified timeline and resolution proposal.`
       : `Thank you for letting us know, ${params.customer.name}. We have opened a formal resolution case to review your check-in and turnover logs and prepare an evidence-backed resolution.`;

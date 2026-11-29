@@ -10,7 +10,6 @@ import type {
   ConflictTicket,
   LearningRecord,
 } from '../../shared/conflictTypes';
-import type { TrustGateCase, TrustGateProviderStatus } from '../../shared/trustgateTypes';
 
 export interface ConflictContextPayload {
   customers: ConflictCustomer[];
@@ -24,7 +23,6 @@ export interface ConflictContextPayload {
     guestLockout?: string;
     guestLocksmith?: string;
   };
-  trustGateProvider?: TrustGateProviderStatus;
   analytics: ConflictOperationsAnalytics;
   learningRecords: LearningRecord[];
   relatedIncidents: {
@@ -340,182 +338,6 @@ export function useConflictEngine() {
     [refreshAll, upsertTicket]
   );
 
-  const initiateTrustGateVerification = useCallback(
-    async (incidentId: string) => {
-      setIsMutating(true);
-      setError(null);
-      try {
-        const res = await fetch('/api/v1/trustgate/verifications', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-Arbio-Role': 'customer' },
-          body: JSON.stringify({ incidentId }),
-        });
-        const json = (await res.json()) as {
-          trustGateCase?: TrustGateCase;
-          duplicateReused?: boolean;
-          serviceUnavailable?: boolean;
-          errorMessage?: string;
-          sandboxTestOtpHint?: string;
-          message?: string;
-        };
-        await refreshAll();
-        if (!res.ok && !json.serviceUnavailable) {
-          throw new Error(json.message || json.errorMessage || 'Unable to initiate verification.');
-        }
-        return {
-          duplicateReused: json.duplicateReused,
-          serviceUnavailable: json.serviceUnavailable,
-          errorMessage: json.errorMessage,
-          sandboxTestOtpHint: json.sandboxTestOtpHint,
-        };
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unable to initiate verification.');
-        return null;
-      } finally {
-        setIsMutating(false);
-      }
-    },
-    [refreshAll]
-  );
-
-  const triggerTrustGateVoiceFallback = useCallback(
-    async (challengeId: string) => {
-      setIsMutating(true);
-      setError(null);
-      try {
-        const res = await fetch(
-          `/api/v1/trustgate/verifications/${encodeURIComponent(challengeId)}/fallback-voice`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Arbio-Role': 'customer' },
-          }
-        );
-        const json = (await res.json()) as { message?: string };
-        if (!res.ok) {
-          throw new Error(json.message || 'Voice fallback failed.');
-        }
-        await refreshAll();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Unable to trigger voice fallback.');
-      } finally {
-        setIsMutating(false);
-      }
-    },
-    [refreshAll]
-  );
-
-  const checkTrustGateOtp = useCallback(
-    async (params: {
-      challengeId: string;
-      code: string;
-      guestId: string;
-      bookingId: string;
-      incidentId: string;
-      sessionId: string;
-    }) => {
-      setIsMutating(true);
-      setError(null);
-      try {
-        const res = await fetch(
-          `/api/v1/trustgate/verifications/${encodeURIComponent(params.challengeId)}/check`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-Arbio-Role': 'customer' },
-            body: JSON.stringify({
-              code: params.code,
-              guestId: params.guestId,
-              bookingId: params.bookingId,
-              incidentId: params.incidentId,
-              sessionId: params.sessionId,
-              autoExecuteIfAuthorized: true,
-            }),
-          }
-        );
-        const json = (await res.json()) as {
-          verified?: boolean;
-          message?: string;
-          trustGateCase?: TrustGateCase;
-        };
-        await refreshAll();
-        return {
-          verified: Boolean(json.verified),
-          message:
-            json.message ||
-            (json.verified ? 'Identity verified.' : 'Verification could not be completed.'),
-        };
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : 'OTP verification request failed.';
-        setError(msg);
-        return { verified: false, message: msg };
-      } finally {
-        setIsMutating(false);
-      }
-    },
-    [refreshAll]
-  );
-
-  const approveTrustGateCase = useCallback(
-    async (incidentId: string, decision: 'approved' | 'denied', reason: string) => {
-      setIsMutating(true);
-      setError(null);
-      try {
-        const res = await fetch(
-          `/api/v1/trustgate/cases/${encodeURIComponent(incidentId)}/approve`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Arbio-Role': 'ops_agent',
-              'X-Arbio-Actor-Name': 'Lena Vogt (Operations Manager)',
-            },
-            body: JSON.stringify({ decision, reason }),
-          }
-        );
-        const json = (await res.json()) as { message?: string };
-        if (!res.ok) {
-          throw new Error(json.message || 'Unable to record TrustGate approval.');
-        }
-        await refreshAll();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Approval request failed.');
-      } finally {
-        setIsMutating(false);
-      }
-    },
-    [refreshAll]
-  );
-
-  const executeTrustGateCase = useCallback(
-    async (incidentId: string) => {
-      setIsMutating(true);
-      setError(null);
-      try {
-        const res = await fetch(
-          `/api/v1/trustgate/cases/${encodeURIComponent(incidentId)}/execute`,
-          {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Arbio-Role': 'ops_agent',
-              'X-Arbio-Actor-Name': 'Lena Vogt (Operations Manager)',
-            },
-            body: JSON.stringify({}),
-          }
-        );
-        const json = (await res.json()) as { message?: string };
-        if (!res.ok) {
-          throw new Error(json.message || 'Operational execution blocked.');
-        }
-        await refreshAll();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Operational execution failed.');
-      } finally {
-        setIsMutating(false);
-      }
-    },
-    [refreshAll]
-  );
-
   const resetConflicts = useCallback(async () => {
     setIsMutating(true);
     setError(null);
@@ -545,11 +367,6 @@ export function useConflictEngine() {
     approveTicket,
     rejectOrRequestEvidence,
     executeTicket,
-    initiateTrustGateVerification,
-    triggerTrustGateVoiceFallback,
-    checkTrustGateOtp,
-    approveTrustGateCase,
-    executeTrustGateCase,
     resetConflicts,
   };
 }

@@ -86,7 +86,7 @@ flowchart LR
   WH --> PIPE["8-Stage Ontology Pipeline\n(server/liveDemo/ontologyPipeline.ts)"]
   API --> PIPE
   PIPE <--> STORE[("Seeded & Persisted Store\n.data/arbio-live-demo.json\n+ Optional Firestore")]
-  PIPE --> TOOLS["Governed Actions\nTickets · Dispatch · Approvals\nTrustGate (Vonage Verify v2)"]
+  PIPE --> TOOLS["Governed Actions\nTickets · Dispatch · Approvals\nPolicy Gates (POL-FIN / LOCK / SAFE)"]
   TOOLS --> COCKPIT["Operations Cockpit (/team)\nStory · Product · Engineer\nSSE /stream + WebSocket"]
   PIPE --> MEM["Organizational Memory\nLocal ORG + Optional Cognee"]
 ```
@@ -177,7 +177,7 @@ Every autonomous step is bounded by deterministic rules enforced in server-side 
 - **Safety escalation**: `POL-SAFE-01` detects gas smell, smoke, fire, or sparks, halts autonomous troubleshooting, advises leaving the unit and calling `112`, and opens a critical human takeover card.
 - **No upsell during open Basic issues**: Both `POL-FDE-01` (server pipeline) and the `Fix → Delight → Earn` middleware (`src/hooks/useUnifiedInbox.ts`, `src/components/GuestChannelPanel.tsx`) suppress all revenue/upsell cards while any Basic incident is unresolved.
 - **Single-question rule**: `enforceSingleQuestion()` guarantees every outbound guest message contains at most one `?`, avoiding interrogation loops.
-- **PII & identity protection**: Payment records store only `cardLast4`; TrustGate (`server/trustgate/`) masks phone numbers, enforces OTP retry caps, expiry (HTTP `410`), and enumeration-safe booking binding; Firestore rules (`firestore.rules`) scope access to authenticated accounts.
+- **PII & access protection**: Payment records store only `cardLast4`; guest contact fields are masked in operational views; `POL-LOCK-01` halts autonomous lock recovery after 3 failed PIN attempts; Firestore rules (`firestore.rules`) scope access to authenticated accounts.
 - **Secrets & webhook security**: All API keys remain server-side in `process.env`; `/api/whatsapp/inbound` verifies `X-Twilio-Signature` via HMAC-SHA1 and `crypto.timingSafeEqual`; `sanitizeMediaUrl()` permits only relative `/src/assets/` paths or `https://` URLs.
 
 ---
@@ -194,7 +194,7 @@ The Evaluation Lab (`/evaluation`) verifies deterministic policy compliance, gro
 # 1. Core unit & security-rule test script (from package.json)
 npm test
 
-# 2. Full 12-suite test run (live pipeline, ontology factory, TrustGate, Fix->Delight->Earn)
+# 2. Full 11-suite test run (live pipeline, ontology factory, disputes, Fix->Delight->Earn)
 ARBIO_DISABLE_FILE_PERSISTENCE=true npx tsx --test tests/*.test.ts
 
 # 3. Trigger the 15-case Live Evaluation Suite via API (or click "Run 15-Case Live Suite" at /evaluation)
@@ -205,7 +205,7 @@ curl -X POST http://localhost:3000/api/v1/live-demo/eval/run -H "Content-Type: a
 - **Live 15-case Evaluation Suite** (`skipExternalCalls: true`, deterministic fallback): **15 / 15 passed (100%)**, avg first reply **1 ms**, avg end-to-end latency **2 ms**.
   - `<!-- TODO: paste live Gemini Evaluation Lab latency & pass rate when run with useGemini: true and GEMINI_API_KEY -->`
 - **Golden Ontology Evaluation Suite** (`POST /api/v1/ontology/evaluate` on `v1.1.0`): **9 / 9 passed (100%)**.
-- **Automated Test Suites** (`tests/*.test.ts`): **74 / 74 passed (0 failed)**.
+- **Automated Test Suites** (`tests/*.test.ts`): **64 / 64 passed (0 failed)**.
 
 ---
 
@@ -217,14 +217,12 @@ Only technologies with working code paths in this repository are listed below.
 | --- | --- | --- |
 | **Google Gemini (`@google/genai`)** | Structured JSON intent/lane extraction (`gemini-4-hydrogen`, `ThinkingLevel.LOW`), incident triage, and portfolio/owner Q&A with deterministic fallback | `server/liveDemo/ontologyPipeline.ts`, `server/services/gemini.ts`, `server/conflict/conflictAgents.ts` |
 | **Twilio WhatsApp API** | Inbound webhook (`X-Twilio-Signature` HMAC-SHA1, <2s 200 ACK) + outbound REST acknowledgement & resolution replies | `server/liveDemo/whatsappRouter.ts`, `server/liveDemo/twilioService.ts` |
-| **Vonage Verify API v2** | SMS + voice fallback OTP verification for high-risk TrustGate lockout authorization (sandbox fallback when unset) | `server/trustgate/vonageVerifyClient.ts`, `server/trustgate/trustgateService.ts` |
 | **Cognee** | Optional external knowledge-graph sync for Stage 8 organizational memory & published ontology versions | `server/liveDemo/ontologyPipeline.ts`, `services/MemoryService.ts`, `server/ontology/runtimeSync.ts` |
 | **Firebase Auth & Firestore** | Optional operator sign-in and persistent audit/incident sync governed by `firestore.rules` | `src/firebase.ts`, `src/components/FirebaseProvider.tsx`, `firestore.rules` |
 | **ClickHouse** | Optional HTTP telemetry & SLA analytics export | `server/services/partners.ts`, `evaluation/experiments/observability.ts` |
 | **Gradium EU Voice API** | Optional real-time TTS audio synthesis for incident briefings | `server/services/partners.ts`, `server.ts` (`/api/voice/tts`) |
 | **Tavily Search API** | Optional external appliance troubleshooting & vendor lookup | `server/services/partners.ts` |
 | **Langfuse** | Optional evaluation trace export from the offline evaluation runner | `evaluation/experiments/observability.ts` |
-| **Qontext** | Optional runtime ontology sync adapter | `server/ontology/runtimeSync.ts` |
 
 ---
 
@@ -259,9 +257,7 @@ All variables below are read server-side from `.env` (never committed). Leave op
 | --- | --- |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_FAST_MODEL` | Gemini API key and optional model overrides (`gemini-4-hydrogen` used in live extractor) |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`, `TWILIO_DEMO_PHONE_OVERRIDE` | Live WhatsApp webhook signature validation, REST replies, and optional presenter phone mapping |
-| `VONAGE_API_KEY`, `VONAGE_API_SECRET`, `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY`, `VONAGE_SIGNATURE_SECRET`, `VONAGE_BRAND_NAME`, `VONAGE_TEST_TO_NUMBER`, `VONAGE_ALLOW_MOCK_DEMO_HINT` | Vonage Verify API v2 OTP verification and webhook signature validation |
 | `COGNEE_API_URL`, `COGNEE_API_KEY` | Optional Cognee memory graph sync |
-| `QONTEXT_API_URL`, `QONTEXT_API_KEY` | Optional Qontext runtime ontology sync |
 | `CLICKHOUSE_URL`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`, `CLICKHOUSE_DATABASE` | Optional ClickHouse telemetry & SLA export |
 | `GRADIUM_API_KEY`, `GRADIUM_VOICE_ID` | Optional Gradium EU text-to-speech |
 | `TAVILY_API_KEY` | Optional Tavily external troubleshooting search |
@@ -294,7 +290,6 @@ All variables below are read server-side from `.env` (never committed). Leave op
 │   ├── ontology/                      # v1.0.0 canonical + v1.1.0 Delight module, 14-stage Factory, SHACL/OWL/CQ
 │   ├── inbox/                         # Unified 4-lane inbox & Fix -> Delight -> Earn orchestration
 │   ├── delight/                       # 7-stage Guest Journey & Peak-End Delight Score engine
-│   ├── trustgate/                     # Vonage Verify API v2 OTP authorization & audit trail
 │   ├── conflict/                      # Multi-agent dispute/conflict engine & WebSocket realtime hub
 │   ├── playbook/                      # Arbio One playbook & Evaluation Lab API router
 │   ├── routes/v1Router.ts             # Unified /api/v1 route registry
@@ -305,7 +300,7 @@ All variables below are read server-side from `.env` (never committed). Leave op
 │   └── hooks/                         # useLiveOntologyDemo (SSE), useUnifiedInbox (Fix->Delight->Earn middleware)
 ├── shared/                            # Shared TypeScript contracts across backend and frontend
 ├── evaluation/                        # Golden datasets, evaluators, regression & Langfuse/ClickHouse runner
-└── tests/                             # 12 Node test suites (74 tests) + firestore.rules.test.ts
+└── tests/                             # 11 Node test suites (64 tests) + firestore.rules.test.ts
 ```
 
 ---
@@ -313,7 +308,7 @@ All variables below are read server-side from `.env` (never committed). Leave op
 ## Limitations & roadmap
 
 ### What is real vs. seeded/mocked today
-- **Real**: 8-stage pipeline, Twilio webhook HMAC-SHA1 verification + REST replies, Gemini structured extraction, SSE/WebSocket live cockpit updates, 14-stage Ontology Factory with OWL/SHACL/CQ validation and rollback, Vonage Verify v2 client, Cognee/ClickHouse/Gradium/Tavily/Langfuse HTTP clients, and all 74 automated tests.
+- **Real**: 8-stage pipeline, Twilio webhook HMAC-SHA1 verification + REST replies, Gemini structured extraction, SSE/WebSocket live cockpit updates, 14-stage Ontology Factory with OWL/SHACL/CQ validation and rollback, Cognee/ClickHouse/Gradium/Tavily/Langfuse HTTP clients, and all 64 automated tests.
 - **Seeded / sandbox fallback**: Berlin properties (`BER-108`, `BER-204`), bookings, payment captures, Nuki smart-lock logs, and technician roster live in local JSON persistence (`.data/arbio-live-demo.json`); external partner calls degrade cleanly to labelled local/sandbox modes when credentials are unset.
 
 ### Next steps toward production

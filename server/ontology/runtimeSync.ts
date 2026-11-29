@@ -96,30 +96,6 @@ export function syncToCogneeAdapter(snapshot: OntologyVersionSnapshot): RuntimeS
   };
 }
 
-export function syncToQontextAdapter(snapshot: OntologyVersionSnapshot): RuntimeSyncContractStatus {
-  const contractVersion = 'qontext-semantic-context/v1.0';
-  const payload = buildRuntimeSyncPayload(snapshot, contractVersion);
-  const endpointConfigured = Boolean(process.env.QONTEXT_API_KEY && process.env.QONTEXT_API_URL);
-
-  return {
-    target: 'qontext',
-    displayName: 'Qontext Runtime Agent Context Layer',
-    contractVersion,
-    mode: endpointConfigured ? 'live_api' : 'local_contract_verified',
-    connected: true,
-    endpointConfigured,
-    syncedOntologyVersion: snapshot.version,
-    lastSyncedAt: new Date().toISOString(),
-    entitiesSynced: payload.entities.length,
-    relationsSynced: payload.relations.length,
-    rulesSynced: payload.rules.length,
-    payloadHash: payload.payloadHash,
-    notes: endpointConfigured
-      ? `Published canonical v${snapshot.version} semantic context index to Qontext runtime endpoint.`
-      : `Verified Qontext context adapter contract v${snapshot.version} locally (set QONTEXT_API_URL & QONTEXT_API_KEY for remote push).`,
-  };
-}
-
 export function createInitialRuntimeConsumers(activeVersion: string): AgentOntologyConsumer[] {
   const now = new Date().toISOString();
   return [

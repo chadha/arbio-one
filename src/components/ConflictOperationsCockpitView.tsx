@@ -17,7 +17,6 @@ import type {
 import type { ConflictContextPayload } from '../hooks/useConflictEngine';
 import { EvaluationDashboardPanel } from './EvaluationDashboardPanel';
 import { GuestDelightApprovalQueue } from './GuestDelightApprovalQueue';
-import { TrustGateTimelinePanel } from './TrustGateTimelinePanel';
 
 interface ConflictOperationsCockpitViewProps {
  context: ConflictContextPayload | null;
@@ -38,27 +37,6 @@ interface ConflictOperationsCockpitViewProps {
  ) => Promise<void>;
  onExecuteTicket: (ticketId: string) => Promise<void>;
  onOpenCustomerExperience: (ticketId?: string) => void;
- onInitiateTrustGate?: (incidentId: string) => Promise<{
- duplicateReused?: boolean;
- serviceUnavailable?: boolean;
- errorMessage?: string;
- sandboxTestOtpHint?: string;
- } | null>;
- onTriggerVoiceFallback?: (challengeId: string) => Promise<void>;
- onCheckTrustGateOtp?: (params: {
- challengeId: string;
- code: string;
- guestId: string;
- bookingId: string;
- incidentId: string;
- sessionId: string;
- }) => Promise<{ verified: boolean; message: string } | null>;
- onApproveTrustGate?: (
- incidentId: string,
- decision: 'approved' | 'denied',
- reason: string
- ) => Promise<void>;
- onExecuteTrustGate?: (incidentId: string) => Promise<void>;
 }
 
 type CockpitTab = 'overview' | 'evidence' | 'analysis' | 'timeline';
@@ -84,11 +62,6 @@ export function ConflictOperationsCockpitView({
  onRejectOrRequestEvidence,
  onExecuteTicket,
  onOpenCustomerExperience,
- onInitiateTrustGate,
- onTriggerVoiceFallback,
- onCheckTrustGateOtp,
- onApproveTrustGate,
- onExecuteTrustGate,
 }: ConflictOperationsCockpitViewProps) {
  const [queueFilter, setQueueFilter] = useState<'all' | 'approval' | 'closed'>('all');
  const [activeTab, setActiveTab] = useState<CockpitTab>('overview');
@@ -97,11 +70,7 @@ export function ConflictOperationsCockpitView({
 
  const filteredTickets = tickets.filter((t) => {
  if (queueFilter === 'approval') {
- return (
- t.state === 'AwaitingApproval' ||
- t.state === 'Approved' ||
- (t.trustGate?.policyEvaluation?.outcome === 'awaiting_approval' && !t.trustGate.humanApproval)
- );
+ return t.state === 'AwaitingApproval' || t.state === 'Approved';
  }
  if (queueFilter === 'closed') return t.state === 'Closed' || t.state === 'Resolved';
  return true;
@@ -249,20 +218,6 @@ export function ConflictOperationsCockpitView({
  <div className="p-3 rounded-lg bg-terracotta/10 border border-terracotta/30 text-xs text-terracotta">
  {error}
  </div>
- )}
-
- {/* Arbio × Vonage TrustGate Operations Panel when active ticket has an access verification case */}
- {selectedTicket?.trustGate && (
- <TrustGateTimelinePanel
- trustGate={selectedTicket.trustGate}
- mode="operations"
- isMutating={isMutating}
- onInitiateVerification={onInitiateTrustGate}
- onTriggerVoiceFallback={onTriggerVoiceFallback}
- onCheckOtp={onCheckTrustGateOtp}
- onRecordApproval={onApproveTrustGate}
- onExecuteAction={onExecuteTrustGate}
- />
  )}
 
  {/* Main 3-Zone Operations Grid */}

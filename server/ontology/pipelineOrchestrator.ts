@@ -55,7 +55,6 @@ import {
   createInitialRuntimeConsumers,
   executeOntologyGroundedAgentQuery,
   syncToCogneeAdapter,
-  syncToQontextAdapter,
 } from './runtimeSync.js';
 
 export const PIPELINE_STAGES: Array<{
@@ -1548,7 +1547,7 @@ export class OntologyFactoryOrchestrator {
     this.sources = [SEED_CANONICAL_SOURCE];
     this.runs = [];
     this.consumers = createInitialRuntimeConsumers(initial.version);
-    this.syncContracts = [syncToCogneeAdapter(initial), syncToQontextAdapter(initial)];
+    this.syncContracts = [syncToCogneeAdapter(initial)];
     this.feedbackSignals = [
       {
         id: 'fb-seed-001',
@@ -1938,11 +1937,10 @@ export class OntologyFactoryOrchestrator {
       outputSummary: `Published immutable v${publishedSnapshot.version}`,
     };
 
-    // Stage 13: Runtime Synchronization (Cognee + Qontext adapters)
+    // Stage 13: Runtime Synchronization (Cognee adapter)
     assertUpstreamStageValidated(stage12, 'runtime_synchronization');
     const cogneeSync = syncToCogneeAdapter(publishedSnapshot);
-    const qontextSync = syncToQontextAdapter(publishedSnapshot);
-    this.syncContracts = [cogneeSync, qontextSync];
+    this.syncContracts = [cogneeSync];
 
     // Update operational agent consumers to new active version
     this.consumers = this.consumers.map((c) => ({
@@ -1977,17 +1975,16 @@ export class OntologyFactoryOrchestrator {
       validationRules: [
         {
           ruleId: 'OP-018-SYNC-CONTRACTS',
-          description: 'Synchronize Cognee and Qontext adapters with explicit versioned contract hashes.',
-          passed: cogneeSync.connected && qontextSync.connected,
-          detail: `Cognee (${cogneeSync.entitiesSynced} classes, hash ${cogneeSync.payloadHash.slice(0, 8)}) & Qontext (${qontextSync.relationsSynced} relations, hash ${qontextSync.payloadHash.slice(0, 8)}) synced to v${publishedSnapshot.version}.`,
+          description: 'Synchronize Cognee adapter with explicit versioned contract hash.',
+          passed: cogneeSync.connected,
+          detail: `Cognee (${cogneeSync.entitiesSynced} classes, ${cogneeSync.relationsSynced} relations, hash ${cogneeSync.payloadHash.slice(0, 8)}) synced to v${publishedSnapshot.version}.`,
         },
       ],
       trace: [
         `Synchronized Cognee contract ${cogneeSync.contractVersion} -> v${publishedSnapshot.version}.`,
-        `Synchronized Qontext contract ${qontextSync.contractVersion} -> v${publishedSnapshot.version}.`,
         `Updated ${this.consumers.length} operational Arbio agents to active ontology v${publishedSnapshot.version}.`,
       ],
-      outputSummary: `Cognee + Qontext synced to v${publishedSnapshot.version}`,
+      outputSummary: `Cognee synced to v${publishedSnapshot.version}`,
     };
 
     // Stage 14: Outcome Feedback Loop Activation
@@ -2102,7 +2099,7 @@ export class OntologyFactoryOrchestrator {
 
   /**
    * Non-destructive rollback: restores a previously approved immutable version as active
-   * and re-synchronizes Cognee & Qontext without ever deleting or mutating version history.
+   * and re-synchronizes Cognee without ever deleting or mutating version history.
    */
   rollbackToVersion(targetVersion: string, actorName: string): OntologyVersionSnapshot {
     const target = this.getVersion(targetVersion);
@@ -2117,7 +2114,7 @@ export class OntologyFactoryOrchestrator {
     this.activeVersion = targetVersion;
 
     const active = this.getActiveSnapshot();
-    this.syncContracts = [syncToCogneeAdapter(active), syncToQontextAdapter(active)];
+    this.syncContracts = [syncToCogneeAdapter(active)];
     this.consumers = this.consumers.map((c) => ({
       ...c,
       activeOntologyVersion: active.version,

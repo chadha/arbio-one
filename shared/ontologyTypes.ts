@@ -444,7 +444,7 @@ export interface AgentOntologyConsumer {
 }
 
 export interface RuntimeSyncContractStatus {
-  target: 'cognee' | 'qontext';
+  target: 'cognee';
   displayName: string;
   contractVersion: string;
   mode: 'live_api' | 'local_contract_verified';
