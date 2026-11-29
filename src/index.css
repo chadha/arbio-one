@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  /* Centralized Luxury Hospitality Palette */
+  --color-ivory: #F7F4EF;
+  --color-stone: #EFEAE2;
+  --color-linen: #FBF9F5;
+  --color-ink: #1C1B19;
+  --color-brass: #B08D57;
+  --color-brass-light: #C29E68;
+  --color-sage: #7A9A82;
+  --color-ochre: #C99A4B;
+  --color-terracotta: #B5533C;
+  --color-night: #121212;
+  --color-night-surface: #181715;
+  --color-hairline: rgba(28, 27, 25, 0.08);
+
+  /* Centralized Typography */
+  --font-display: 'Fraunces', serif;
+  --font-sans: 'Manrope', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Manrope', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Canonical Design Tokens */
+    --ivory: #F7F4EF;
+    --stone: #EFEAE2;
+    --linen: #FBF9F5;
+    --ink: #1C1B19;
+    --brass: #B08D57;
+    --sage: #7A9A82;
+    --ochre: #C99A4B;
+    --terracotta: #B5533C;
+    --night: #121212;
+    --night-surface: #181715;
+    --hairline: rgba(28, 27, 25, 0.08);
+    --night-hairline: rgba(247, 244, 239, 0.11);
+
+    /* Backward-compatible aliases */
+    --arbio-ivory: var(--ivory);
+    --arbio-stone: var(--stone);
+    --arbio-linen: var(--linen);
+    --arbio-ink: var(--ink);
+    --arbio-ink-muted: rgba(28, 27, 25, 0.62);
+    --arbio-hairline: var(--hairline);
+    --arbio-brass: var(--brass);
+    --arbio-sage: var(--sage);
+    --arbio-ochre: var(--ochre);
+    --arbio-terracotta: var(--terracotta);
+    --arbio-night: var(--night);
+    --arbio-night-surface: var(--night-surface);
+    --arbio-night-hairline: var(--night-hairline);
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background-color: var(--ivory);
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono, code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small-caps editorial labels with +6% letter spacing */
+.label-sc {
+  font-family: var(--font-body);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+/* Hairline border & 20px luxury surface discipline */
+.surface-ivory {
+  background-color: var(--linen);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+}
+
+.surface-stone {
+  background-color: var(--stone);
+  border: 1px solid var(--hairline);
+  border-radius: 20px;
+}
+
+.surface-night {
+  background-color: var(--night-surface);
+  border: 1px solid var(--night-hairline);
+  border-radius: 20px;
+}
+
+/* Motion: fade-and-rise, 450–550ms ease-out, zero bounce */
+@keyframes luxuryFadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.luxury-enter {
+  animation: luxuryFadeRise 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Resolution Moment: Brass seal stamps in (scale 1.1 -> 1, 500ms ease-out) */
+@keyframes brassSealStamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.brass-seal-stamp {
+  animation: brassSealStamp 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* AI Thinking State: soft brass shimmer (never violet) */
+@keyframes brassShimmerSweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.brass-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(176, 141, 87, 0.06) 0%,
+    rgba(176, 141, 87, 0.22) 50%,
+    rgba(176, 141, 87, 0.06) 100%
+  );
+  background-size: 200% 100%;
+  animation: brassShimmerSweep 2.2s ease-in-out infinite;
+}
+
+/* Soft brass radial glow when an open problem dissolves into resolution */
+@keyframes brassGlowDissolve {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.brass-glow-dissolve {
+  animation: brassGlowDissolve 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

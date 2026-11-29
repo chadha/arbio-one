@@ -1,0 +1,391 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'devstar4108@gcplab.me';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() ||
+        (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidLifecycleState(state) {
+      return state is string && state in [
+        'Delegated',
+        'Understood',
+        'Investigating',
+        'Coordinating',
+        'InProgress',
+        'AwaitingVerification',
+        'Resolved',
+        'Learning',
+        'PreventionAnalysis',
+        'Closed',
+        'HumanEscalation'
+      ];
+    }
+
+    function isValidSeverity(sev) {
+      return sev is string && sev in ['low', 'medium', 'high', 'critical'];
+    }
+
+    function isValidWorkOrderStatus(st) {
+      return st is string && st in ['assigned', 'accepted', 'rejected', 'in_progress', 'completed'];
+    }
+
+    function isValidRecommendationStatus(st) {
+      return st is string && st in ['pending', 'approved', 'rejected'];
+    }
+
+    // --- Validation Blueprints (Anti-Update-Gap) ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && (data.uid == request.auth.uid || isBootstrappedAdmin())
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.role is string && data.role in ['customer', 'ops_agent', 'technician', 'owner', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidIncident(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'propertyId', 'reservationId', 'title',
+          'severity', 'lifecycleState', 'customerConfirmed', 'reopenCount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'propertyId', 'reservationId', 'title',
+          'severity', 'lifecycleState', 'customerConfirmed', 'reopenCount',
+          'summary', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && (data.ownerUid == request.auth.uid || isBootstrappedAdmin())
+        && isValidId(data.propertyId)
+        && isValidId(data.reservationId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 240
+        && isValidSeverity(data.severity)
+        && isValidLifecycleState(data.lifecycleState)
+        && data.customerConfirmed is bool
+        && data.reopenCount is number && data.reopenCount >= 0 && data.reopenCount <= 25
+        && (!('summary' in data) || (data.summary is string && data.summary.size() <= 2000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkOrder(data) {
+      return data.keys().hasAll([
+          'id', 'incidentId', 'ownerUid', 'assigneeUid', 'propertyId',
+          'status', 'evidenceCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'incidentId', 'ownerUid', 'assigneeUid', 'propertyId',
+          'status', 'diagnosisNotes', 'partsUsed', 'evidenceCount',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.incidentId)
+        && isValidId(data.ownerUid)
+        && isValidId(data.assigneeUid)
+        && isValidId(data.propertyId)
+        && isValidWorkOrderStatus(data.status)
+        && (!('diagnosisNotes' in data) || (data.diagnosisNotes is string && data.diagnosisNotes.size() <= 2000))
+        && (!('partsUsed' in data) || (
+          data.partsUsed is list && data.partsUsed.size() <= 20 &&
+          (data.partsUsed.size() == 0 || (data.partsUsed[0] is string && data.partsUsed[0].size() <= 120))
+        ))
+        && data.evidenceCount is number && data.evidenceCount >= 0 && data.evidenceCount <= 20
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKnowledgeRecord(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'propertyId', 'incidentId', 'title',
+          'verifiedResolution', 'provenance', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'propertyId', 'incidentId', 'title',
+          'verifiedResolution', 'provenance', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && (data.ownerUid == request.auth.uid || isBootstrappedAdmin())
+        && isValidId(data.propertyId)
+        && isValidId(data.incidentId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 240
+        && data.verifiedResolution is string && data.verifiedResolution.size() >= 1 && data.verifiedResolution.size() <= 2000
+        && data.provenance is string && data.provenance.size() >= 1 && data.provenance.size() <= 300
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPreventiveRecommendation(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'buildingId', 'title', 'status',
+          'confidence', 'estimatedAvoidedCostEur', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'buildingId', 'title', 'status',
+          'confidence', 'estimatedAvoidedCostEur', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && (data.ownerUid == request.auth.uid || isBootstrappedAdmin())
+        && isValidId(data.buildingId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 240
+        && isValidRecommendationStatus(data.status)
+        && data.confidence is number && data.confidence >= 0 && data.confidence <= 1
+        && data.estimatedAvoidedCostEur is number && data.estimatedAvoidedCostEur >= 0 && data.estimatedAvoidedCostEur <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditEvent(data) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'incidentId', 'action', 'actorRole', 'detail', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerUid', 'incidentId', 'action', 'actorRole', 'detail', 'createdAt'
+        ])
+        && isValidId(data.id)
+        && isValidId(data.ownerUid)
+        && data.ownerUid == request.auth.uid
+        && isValidId(data.incidentId)
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 120
+        && data.actorRole is string && data.actorRole in ['customer', 'ops_agent', 'technician', 'owner', 'admin', 'system']
+        && data.detail is string && data.detail.size() <= 1000
+        && data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Users (Strict PII Isolation & Anti-Privilege-Escalation)
+    match /users/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isVerified()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && isValidUserProfile(incoming())
+        && incoming().role == 'customer'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            request.auth.uid == userId
+            && incoming().role == existing().role
+            && incoming().email == existing().email
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // 2. Admins (Bootstrapped Admin Only)
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && (request.auth.uid == adminId || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create, update, delete: if isBootstrappedAdmin() && isValidId(adminId);
+    }
+
+    // 3. Incidents (11-State Lifecycle + Terminal State Locking + Action-Based Updates)
+    match /incidents/{incidentId} {
+      allow get: if isVerified() && isValidId(incidentId) && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerified()
+        && isValidId(incidentId)
+        && isValidIncident(incoming())
+        && incoming().id == incidentId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().lifecycleState == 'Delegated'
+        && incoming().customerConfirmed == false
+        && incoming().reopenCount == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(incidentId)
+        && isValidIncident(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().propertyId == existing().propertyId
+        && incoming().reservationId == existing().reservationId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (existing().lifecycleState != 'Closed' || isAdmin())
+        && (
+          isAdmin() || (
+            existing().ownerUid == request.auth.uid && (
+              // Action: Customer confirms resolution
+              (existing().lifecycleState == 'AwaitingVerification'
+                && incoming().lifecycleState == 'Resolved'
+                && incoming().customerConfirmed == true
+                && incoming().diff(existing()).affectedKeys().hasOnly(['lifecycleState', 'customerConfirmed', 'updatedAt'])) ||
+              // Action: Customer reopens unresolved problem
+              (existing().lifecycleState == 'AwaitingVerification'
+                && incoming().lifecycleState == 'InProgress'
+                && incoming().customerConfirmed == false
+                && incoming().reopenCount == existing().reopenCount + 1
+                && incoming().diff(existing()).affectedKeys().hasOnly(['lifecycleState', 'customerConfirmed', 'reopenCount', 'updatedAt'])) ||
+              // Action: Summary update before closure
+              (incoming().lifecycleState == existing().lifecycleState
+                && incoming().diff(existing()).affectedKeys().hasOnly(['summary', 'updatedAt']))
+            )
+          )
+        );
+      allow delete: if isAdmin() && isValidId(incidentId);
+    }
+
+    // 4. Work Orders (Master Gate Parent Incident Check + State-Machine Guarded Assignee Actions)
+    match /workOrders/{workOrderId} {
+      allow get: if isVerified() && isValidId(workOrderId)
+        && (existing().ownerUid == request.auth.uid || existing().assigneeUid == request.auth.uid || isAdmin());
+      allow list: if isVerified()
+        && (existing().ownerUid == request.auth.uid || existing().assigneeUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerified()
+        && isValidId(workOrderId)
+        && isValidWorkOrder(incoming())
+        && incoming().id == workOrderId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'assigned'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/incidents/$(incoming().incidentId));
+      allow update: if isVerified()
+        && isValidId(workOrderId)
+        && isValidWorkOrder(incoming())
+        && incoming().id == existing().id
+        && incoming().incidentId == existing().incidentId
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().propertyId == existing().propertyId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (existing().status != 'completed' || isAdmin())
+        && (
+          isAdmin() || (
+            existing().assigneeUid == request.auth.uid && (
+              // Action: Accept or Reject assigned work order
+              (existing().status == 'assigned'
+                && incoming().status in ['accepted', 'rejected']
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'diagnosisNotes', 'updatedAt'])) ||
+              // Action: Start work in progress
+              (existing().status == 'accepted'
+                && incoming().status == 'in_progress'
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'diagnosisNotes', 'updatedAt'])) ||
+              // Action: Record diagnosis, parts, evidence, or submit completion (requires >= 1 evidence)
+              (existing().status == 'in_progress'
+                && (incoming().status == 'in_progress' || (incoming().status == 'completed' && incoming().evidenceCount >= 1))
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'diagnosisNotes', 'partsUsed', 'evidenceCount', 'updatedAt']))
+            )
+          ) || (
+            existing().ownerUid == request.auth.uid && (
+              // Action: Owner reassigns technician after rejection or timeout
+              incoming().diff(existing()).affectedKeys().hasOnly(['assigneeUid', 'status', 'updatedAt'])
+            )
+          )
+        );
+      allow delete: if isAdmin() && isValidId(workOrderId);
+    }
+
+    // 5. Knowledge Records (Master Gate Parent Incident Check)
+    match /knowledgeRecords/{recordId} {
+      allow get: if isVerified() && isValidId(recordId) && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerified()
+        && isValidId(recordId)
+        && isValidKnowledgeRecord(incoming())
+        && incoming().id == recordId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/incidents/$(incoming().incidentId));
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(recordId);
+    }
+
+    // 6. Preventive Recommendations (Terminal State Locked + Human Governance Approval)
+    match /preventiveRecommendations/{recommendationId} {
+      allow get: if isVerified() && isValidId(recommendationId) && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerified()
+        && isValidId(recommendationId)
+        && isValidPreventiveRecommendation(incoming())
+        && incoming().id == recommendationId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(recommendationId)
+        && isValidPreventiveRecommendation(incoming())
+        && incoming().id == existing().id
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().buildingId == existing().buildingId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (existing().status == 'pending' || isAdmin())
+        && (
+          isAdmin() || (
+            existing().ownerUid == request.auth.uid
+            && incoming().status in ['approved', 'rejected']
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(recommendationId);
+    }
+
+    // 7. Audit Events (Append-Only Immutable Ledger)
+    match /auditEvents/{eventId} {
+      allow get: if isVerified() && isValidId(eventId) && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (existing().ownerUid == request.auth.uid || isBootstrappedAdmin());
+      allow create: if isVerified()
+        && isValidId(eventId)
+        && isValidAuditEvent(incoming())
+        && incoming().id == eventId
+        && incoming().ownerUid == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // 8. Connection Test Doc (Read-Only Probe)
+    match /test/connection {
+      allow get: if isSignedIn();
+      allow list, write: if false;
+    }
+  }
+}

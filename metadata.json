@@ -1,0 +1,6 @@
+{
+  "name": "Arbio Resolve",
+  "description": "Autonomous guest incident resolution, human ops copilot, dynamic ticket orchestration, and tribal knowledge memory for Arbio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
